@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Kategori;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class KategoriController extends Controller
+{
+    public function index(): Response
+    {
+        $categories = Kategori::select('id', 'nama_kategori')->paginate(10);
+        return Inertia::render('Admin/DataKategori/Index', [
+            'categories' => $categories,
+        ]);
+    }
+
+    public function create(): Response
+    {
+        return Inertia::render('Admin/DataKategori/Create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama_kategori' => 'required|string|max:255|unique:kategori,nama_kategori',
+        ]);
+
+        Kategori::create($request->only('nama_kategori'));
+
+        return to_route('admin.data-kategori')->with('success', 'Kategori berhasil ditambahkan.');
+    }
+
+    public function edit(Kategori $kategori): Response
+    {
+        return Inertia::render('Admin/DataKategori/Edit', [
+            'kategori' => $kategori,
+        ]);
+    }
+
+    public function update(Request $request, Kategori $kategori)
+    {
+        $request->validate([
+            'nama_kategori' => 'required|string|max:255|unique:kategori,nama_kategori,' . $kategori->id,
+        ]);
+
+        $kategori->update($request->only('nama_kategori'));
+
+        return to_route('admin.data-kategori')->with('success', 'Kategori berhasil diperbarui.');
+    }
+
+    public function destroy(Kategori $kategori)
+    {
+        $kategori->delete();
+        return to_route('admin.data-kategori')->with('success', 'Kategori berhasil dihapus.');
+    }
+}

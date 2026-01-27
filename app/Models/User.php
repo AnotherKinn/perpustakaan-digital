@@ -17,9 +17,11 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'username',
+        'nama',
         'password',
+        'role',
+        'status_aktif'
     ];
 
     /**
@@ -43,5 +45,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function peminjaman() {
+        return $this->hasMany(Peminjaman::class, 'siswa_id');
+    }
+
+    public function ulasan() {
+        return $this->hasMany(Ulasan::class, 'siswa_id');
+    }
+
+    public function creator() {
+        return $this->hasMany(Buku::class, 'created_by');
+    }
+
+    public function profil() {
+        return $this->hasOne(ProfilSiswa::class, 'siswa_id');
     }
 }

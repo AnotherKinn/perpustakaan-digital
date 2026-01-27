@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('username')->unique();
             $table->string('nama');
-            $table->enum('role', ['petugas', 'siswa']);
+            $table->enum('role', ['petugas', 'siswa'])->default('siswa');
             $table->string('password');
             $table->enum('status_aktif', ['aktif', 'non-aktif']);
-            $table->timestamp('creted_at')->nullable();
+            $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
