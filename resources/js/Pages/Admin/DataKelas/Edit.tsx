@@ -1,79 +1,86 @@
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
-import { FaChalkboard, FaSave, FaTimes } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
+import { FaChalkboard } from "react-icons/fa";
 
-type Kelas = {
-    id: number;
-    nama_kelas: string;
-};
-
-type Props = {
-    kelas: Kelas;
-};
-
-export default function EditKelas({ kelas }: Props) {
-    const { data, setData, put, processing, errors } = useForm({
-        nama_kelas: kelas.nama_kelas,
+export default function CreateKelas() {
+    const { data, setData, post, processing, errors } = useForm({
+        nama_kelas: "",
     });
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        put(route("admin.data-kelas.update", kelas.id));
+        post(route("admin.data-kelas.store"));
     };
 
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Edit Kelas
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Tambah Data Kelas
                 </h2>
             }
         >
-            <Head title="Edit Kelas" />
+            <Head title="Tambah Kelas" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
-                {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaChalkboard className="text-green-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Edit Kelas</h1>
-                </div>
+            <div className="max-w-3xl mx-auto mt-8">
+                <div className="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
 
-                {/* Form */}
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <form onSubmit={submit}>
-                        <div className="grid grid-cols-1 gap-6">
-                            {/* Nama Kelas */}
+                    {/* SIGNATURE HEADER */}
+                    <div className="bg-gradient-to-r from-[#002A8C] to-[#4C0182] px-6 py-6">
+                        <div className="flex items-center gap-3">
+                            <div className="bg-white/20 p-3 rounded-xl">
+                                <FaChalkboard className="text-white text-lg" />
+                            </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Nama Kelas *
-                                </label>
-                                <input
-                                    type="text"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                                    value={data.nama_kelas}
-                                    onChange={(e) => setData("nama_kelas", e.target.value)}
-                                />
-                                {errors.nama_kelas && <p className="mt-1 text-sm text-red-600">{errors.nama_kelas}</p>}
+                                <h1 className="text-white text-lg font-semibold">
+                                    Form Tambah Kelas
+                                </h1>
+                                <p className="text-white/80 text-sm">
+                                    Tambahkan kelas baru untuk sistem E-Pustaka.
+                                </p>
                             </div>
                         </div>
+                    </div>
 
-                        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-end">
+                    {/* FORM */}
+                    <form onSubmit={submit} className="p-8 space-y-6">
+
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Nama Kelas *
+                            </label>
+                            <input
+                                type="text"
+                                value={data.nama_kelas}
+                                onChange={(e) =>
+                                    setData("nama_kelas", e.target.value)
+                                }
+                                placeholder="Contoh: XI RPL 2"
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C] transition"
+                            />
+                            {errors.nama_kelas && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.nama_kelas}
+                                </p>
+                            )}
+                        </div>
+
+                        <div className="flex justify-end gap-3 pt-6 border-t">
                             <button
                                 type="button"
                                 onClick={() => history.back()}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-1"
+                                className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition"
                             >
-                                <FaTimes className="text-sm" />
-                                <span>Batal</span>
+                                Batal
                             </button>
+
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg flex items-center space-x-1 disabled:opacity-75"
                                 disabled={processing}
+                                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#002A8C] to-[#4C0182] text-white font-medium hover:opacity-90 transition disabled:opacity-70"
                             >
-                                <FaSave className="text-sm" />
-                                <span>Perbarui</span>
+                                Simpan Kelas
                             </button>
                         </div>
                     </form>

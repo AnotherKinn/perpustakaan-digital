@@ -1,24 +1,39 @@
-// resources/js/Pages/Petugas/DataJurusan/Index.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, usePage } from '@inertiajs/react';
-import { useEffect } from 'react';
-import { FaGraduationCap, FaPlus, FaEdit, FaTrash, FaSearch, FaUserGraduate } from 'react-icons/fa';
+// resources/js/Pages/Admin/DataPetugas/Index.tsx
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, router, usePage } from "@inertiajs/react";
+import {
+    FaUsers,
+    FaPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch,
+    FaUserTie,
+} from "react-icons/fa";
 
 type DataPetugas = {
     id: number;
     nama: string;
     username: string;
-}
+};
 
 type PageProps = {
-    petugas: DataPetugas[]
-}
+    petugas: DataPetugas[];
+    stats: {
+        total: number;
+        aktif: number;
+        nonaktif: number;
+    };
+};
 
-export default function IndexDataPetugas({ petugas }: PageProps) {
-    console.log(petugas)
-    const { flash } = usePage().props;
+export default function IndexDataPetugas({ petugas, stats }: PageProps) {
+    const { flash } = usePage().props as any;
+
     const handleDelete = (id: number) => {
-        if (confirm("Yakin ingin menghapus jurusan ini? Pastikan tidak ada siswa yang terkait.")) {
+        if (
+            confirm(
+                "Yakin ingin menghapus petugas ini? Tindakan ini tidak dapat dibatalkan.",
+            )
+        ) {
             router.delete(route("admin.data-petugas.destroy", id));
         }
     };
@@ -26,104 +41,207 @@ export default function IndexDataPetugas({ petugas }: PageProps) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Data Jurusan
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Manajemen Data Petugas
                 </h2>
             }
         >
-            <Head title="Data Jurusan" />
+            <Head title="Manajemen Data Petugas" />
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Flash Message */}
-                {/* {flash?.success && (
-                    <div className="mb-6 max-w-7xl mx-auto">
-                        <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                            {flash.success}
+                {/* HEADER GRADIENT */}
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                    style={{
+                        background: "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center gap-4 text-white">
+                        <FaUsers className="text-3xl hidden md:block" />
+                        <div>
+                            <h1 className="text-2xl font-bold">
+                                Manajemen Petugas
+                            </h1>
+                            <p className="text-sm opacity-80">
+                                Kelola akun petugas yang bertanggung jawab dalam
+                                sistem perpustakaan
+                            </p>
                         </div>
                     </div>
-                )} */}
 
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-6 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="flex items-center space-x-3">
-                        <FaGraduationCap className="text-orange-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">Data Petugas</h1>
-                    </div>
                     <button
-                        onClick={() => router.get(route("admin.data-petugas.create"))}
-                        className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition flex items-center space-x-1"
+                        onClick={() =>
+                            router.get(route("admin.data-petugas.create"))
+                        }
+                        className="bg-white text-[#002A8C] px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
                     >
-                        <FaPlus className="text-sm" />
-                        <span>Tambah Data Petugas</span>
+                        <FaPlus />
+                        Tambah Petugas
                     </button>
                 </div>
 
-                {/* Search Bar */}
-                <div className="mb-6 max-w-7xl mx-auto">
-                    <div className="relative">
-                        <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                {/* FLASH MESSAGE */}
+                {flash?.success && (
+                    <div className="mb-6 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
+                        {flash.success}
+                    </div>
+                )}
+
+                {/* STATISTICS */}
+                {/* STATISTICS */}
+                <div className="grid md:grid-cols-3 gap-6 mb-6">
+                    {/* TOTAL PETUGAS */}
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                                    Total Petugas
+                                </p>
+                                <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                                    {stats.total}
+                                </p>
+                            </div>
+                            <FaUserTie className="text-3xl text-[#002A8C]" />
+                        </div>
+                    </div>
+
+                    {/* PETUGAS AKTIF */}
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                                    Petugas Aktif
+                                </p>
+                                <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                                    {stats.aktif}
+                                </p>
+                            </div>
+                            <FaUsers className="text-3xl text-[#4C0182]" />
+                        </div>
+                    </div>
+
+                    {/* PETUGAS NONAKTIF */}
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                                    Petugas Nonaktif
+                                </p>
+                                <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                                    {stats.nonaktif}
+                                </p>
+                            </div>
+                            <FaUsers className="text-3xl text-gray-400" />
+                        </div>
+                    </div>
+                </div>
+
+                {/* SEARCH BAR (UI ONLY) */}
+                <div className="bg-white p-4 rounded-xl shadow mb-6 flex items-center gap-4">
+                    <div className="relative flex-1">
+                        <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Cari nama petugas..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            placeholder="Cari nama atau username petugas..."
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#002A8C] focus:border-transparent"
                         />
                     </div>
                 </div>
 
-                {/* Table */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden max-w-7xl mx-auto">
+                {/* TABLE */}
+                <div className="bg-white rounded-xl shadow overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Petugas</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">NIP</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                            <thead
+                                style={{
+                                    background:
+                                        "linear-gradient(90deg, #002A8C, #4C0182)",
+                                }}
+                            >
+                                <tr className="text-white text-left text-xs uppercase tracking-wider">
+                                    <th className="px-6 py-3 w-16">No</th>
+                                    <th className="px-6 py-3">Nama Petugas</th>
+                                    <th className="px-6 py-3">Username</th>
+                                    <th className="px-6 py-3 text-center w-32">
+                                        Aksi
+                                    </th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
+
+                            <tbody className="divide-y divide-gray-200">
                                 {petugas.length === 0 ? (
                                     <tr>
-                                        <td colSpan={4} className="px-6 py-12 text-center text-gray-500">
-                                            <FaGraduationCap className="mx-auto text-4xl mb-3 text-gray-300" />
-                                            <p>Belum ada data petugas.</p>
+                                        <td
+                                            colSpan={4}
+                                            className="px-6 py-16 text-center text-gray-500"
+                                        >
+                                            <FaUsers className="mx-auto text-5xl mb-4 text-gray-300" />
+                                            <p className="mb-4">
+                                                Belum ada data petugas.
+                                            </p>
+                                            <button
+                                                onClick={() =>
+                                                    router.get(
+                                                        route(
+                                                            "admin.data-petugas.create",
+                                                        ),
+                                                    )
+                                                }
+                                                className="bg-[#002A8C] text-white px-4 py-2 rounded-lg hover:bg-[#001f6b] transition"
+                                            >
+                                                Tambah Petugas Pertama
+                                            </button>
                                         </td>
                                     </tr>
                                 ) : (
                                     petugas.map((p, index) => (
-                                        <tr key={p.id} className="hover:bg-gray-50 transition">
-                                            {/* <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {(petugas.current_page - 1) * petugas.per_page + index + 1}
-                                            </td> */}
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                                {p.id - 1}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                                                    <FaUserGraduate className="mr-1" />
-                                                    {p.nama}
-                                                </span>
+                                        <tr
+                                            key={p.id}
+                                            className="hover:bg-gray-50 transition"
+                                        >
+                                            <td className="px-6 py-4 text-sm text-gray-700">
+                                                {index + 1}
                                             </td>
 
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-gray-800">
-                                                    {/* <FaUserGraduate className="mr-1" /> */}
-                                                    {p.username}
-                                                </span>
+                                            <td className="px-6 py-4">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="h-9 w-9 rounded-full bg-[#002A8C]/10 text-[#002A8C] flex items-center justify-center font-semibold">
+                                                        {p.nama
+                                                            .charAt(0)
+                                                            .toUpperCase()}
+                                                    </div>
+                                                    <span className="font-medium text-gray-800">
+                                                        {p.nama}
+                                                    </span>
+                                                </div>
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                <div className="flex space-x-3">
+
+                                            <td className="px-6 py-4 text-gray-600">
+                                                {p.username}
+                                            </td>
+
+                                            <td className="px-6 py-4 text-center">
+                                                <div className="flex justify-center gap-3">
                                                     <button
-                                                        onClick={() => router.get(route("admin.data-petugas.edit", p.id))}
-                                                        className="text-blue-600 hover:text-blue-900"
+                                                        onClick={() =>
+                                                            router.get(
+                                                                route(
+                                                                    "admin.data-petugas.edit",
+                                                                    p.id,
+                                                                ),
+                                                            )
+                                                        }
+                                                        className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 transition"
                                                         title="Edit"
                                                     >
                                                         <FaEdit />
                                                     </button>
+
                                                     <button
-                                                        onClick={() => handleDelete(p.id)}
-                                                        className="text-red-600 hover:text-red-900"
+                                                        onClick={() =>
+                                                            handleDelete(p.id)
+                                                        }
+                                                        className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition"
                                                         title="Hapus"
                                                     >
                                                         <FaTrash />
@@ -138,29 +256,8 @@ export default function IndexDataPetugas({ petugas }: PageProps) {
                     </div>
                 </div>
 
-                {/* Pagination */}
-                {/* {petugas.last_page > 1 && (
-                    <div className="mt-6 max-w-7xl mx-auto flex justify-center">
-                        <nav className="inline-flex rounded-md shadow">
-                            {jurusan.links.map((link, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => link.url && router.get(link.url)}
-                                    disabled={!link.url}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`px-4 py-2 border text-sm font-medium ${
-                                        link.active
-                                            ? 'bg-orange-600 text-white border-orange-600'
-                                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 disabled:opacity-50'
-                                    }`}
-                                />
-                            ))}
-                        </nav>
-                    </div>
-                )} */}
-
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Kelola data jurusan untuk memastikan konsistensi informasi akademik.
+                <div className="mt-8 text-center text-sm text-gray-400">
+                    Sistem Manajemen Perpustakaan Digital • Role Admin
                 </div>
             </div>
         </AuthenticatedLayout>

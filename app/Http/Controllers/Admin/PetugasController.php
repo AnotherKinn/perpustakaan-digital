@@ -12,81 +12,92 @@ class PetugasController extends Controller
 {
     public function index()
     {
+        // Statistik
+        $totalPetugas = User::where('role', 'petugas')->count();
+
+        $petugasAktif = User::where('role', 'petugas')
+            ->where('status_aktif', 'aktif')
+            ->count();
+
+        $petugasNonaktif = User::where('role', 'petugas')
+            ->where('status_aktif', '!=', 'aktif')
+            ->count();
+
+        // Data tabel
         $petugas = User::where('role', 'petugas')
-        // ->select('id', 'nama', 'username');
-        ->get()
-        ->map(function ($petugas) {
-            return [
-                'id' => $petugas->id,
-                'nama' => $petugas->nama,
-                'username' => $petugas->username
-            ];
-        });
+            ->select('id', 'nama', 'username', 'status_aktif')
+            ->get();
 
         return Inertia::render('Admin/DataPetugas/Index', [
-            'petugas' => $petugas
+            'petugas' => $petugas,
+            'stats' => [
+                'total' => $totalPetugas,
+                'aktif' => $petugasAktif,
+                'nonaktif' => $petugasNonaktif,
+            ]
         ]);
     }
 
-    public function create() {
+    public function create()
+    {
         return Inertia::render('Admin/DataPetugas/Create');
     }
 
-    public function edit(User $user) {
+    public function edit(User $user)
+    {
         return Inertia::render('Admin/DataPetugas/Edit', [
             'petugas' => $user
         ]);
     }
 
-    public function store(Request $request, User $user) {
+    public function store(Request $request)
+    {
         $validated = $request->validate([
             'nama' => 'required',
-            'username' => 'required',
+            'username' => 'required|unique:users,username',
             'password' => 'required',
         ]);
 
-        $password = Hash::make($validated['password']);
-        $user->create([
+        User::create([
             'nama' => $validated['nama'],
             'username' => $validated['username'],
-            'password' => $password,
+            'password' => Hash::make($validated['password']),
             'role' => 'petugas',
             'status_aktif' => 'aktif'
         ]);
 
-        return redirect()->route('admin.data-petugas');
+        return redirect()->route('admin.data-petugas')
+            ->with('success', 'Petugas berhasil ditambahkan.');
     }
 
-    public function update(Request $request, User $user) {;
+    public function update(Request $request, User $user)
+    {
         $validated = $request->validate([
             'nama' => 'required',
-            'username' => 'required',
+            'username' => 'required|unique:users,username,' . $user->id,
             'password' => 'nullable',
         ]);
 
-        if(isset($validated['password'])) {
-            $password = Hash::make($validated['password']);
-            $user->update([
-                'nama' => $validated['nama'],
-                'username' => $validated['username'],
-                'password' => $password,
-                'role' => 'petugas',
-                'status_aktif' => 'aktif'
-            ]);
-        } else {
-            $user->update([
-                'nama' => $validated['nama'],
-                'username' => $validated['username'],
-                'role' => 'petugas',
-                'status_aktif' => 'aktif'
-            ]);
+        $data = [
+            'nama' => $validated['nama'],
+            'username' => $validated['username'],
+        ];
+
+        if (!empty($validated['password'])) {
+            $data['password'] = Hash::make($validated['password']);
         }
 
-        return redirect()->route('admin.data-petugas');
+        $user->update($data);
+
+        return redirect()->route('admin.data-petugas')
+            ->with('success', 'Petugas berhasil diperbarui.');
     }
 
-    public function destroy(User $user) {
+    public function destroy(User $user)
+    {
         $user->delete();
-        return redirect()->route('admin.data-petugas');
+
+        return redirect()->route('admin.data-petugas')
+            ->with('success', 'Petugas berhasil dihapus.');
     }
 }

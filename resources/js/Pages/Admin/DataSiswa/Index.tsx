@@ -1,34 +1,13 @@
-// resources/js/Pages/Petugas/DataSiswa.tsx
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, router } from "@inertiajs/react";
 import {
+    FaUsers,
+    FaSearch,
     FaEdit,
     FaTrash,
-    FaSearch,
-    FaPlus,
-    FaEye,
-    FaUsers,
     FaFileExport,
+    FaStar,
 } from "react-icons/fa";
-
-type Kelas = {
-    id: number;
-    nama_kelas: string;
-};
-
-type Jurusan = {
-    id: number;
-    nama_jurusan: string;
-};
-
-type ProfilSiswa = {
-    id: number;
-    kelas: Kelas | null;
-    jurusan: Jurusan | null;
-    nomor_telepon: string;
-    point: number;
-    jenis_kelamin: string;
-};
 
 type DataSiswa = {
     id: number;
@@ -46,292 +25,206 @@ type Paginated<T> = {
     data: T[];
     current_page: number;
     last_page: number;
-    per_page: number;
     total: number;
-    links: Array<{ url: string | null; label: string; active: boolean }>;
-    url: string | null;
-    label: string;
-    active: boolean;
 };
 
-type DataSiswaProps = {
+type Props = {
     siswa: Paginated<DataSiswa>;
 };
-// interface DataSiswaProps {
-//     siswa: Paginated<DataSiswa>;
-// }
 
-export default function DataSiswa({ siswa }: DataSiswaProps) {
-    console.log(siswa.data);
-
+export default function DataSiswa({ siswa }: Props) {
     const handleExport = () => {
         window.location.href = route("admin.data-siswa.export");
-    }
-    // Dummy data for students
-    const students = [
-        {
-            id: 1,
-            name: "Aji Pamungkas",
-            nisn: "0861231765",
-            class: "11 PPLG 2",
-            major: "PPLG",
-            phone: "082329453188",
-            gender: "Laki-laki",
-            points: 100,
-        },
-        {
-            id: 2,
-            name: "Mulyono",
-            nisn: "0861231766",
-            class: "11 PPLG 1",
-            major: "PPLG",
-            phone: "082329453189",
-            gender: "Laki-laki",
-            points: 50,
-        },
-        {
-            id: 3,
-            name: "Bahili",
-            nisn: "0861231767",
-            class: "11 PPLG 2",
-            major: "PPLG",
-            phone: "082329453190",
-            gender: "Perempuan",
-            points: 50,
-        },
-        {
-            id: 4,
-            name: "Rina Sari",
-            nisn: "0861231768",
-            class: "11 RPL 3",
-            major: "RPL",
-            phone: "082329453191",
-            gender: "Perempuan",
-            points: 80,
-        },
-        {
-            id: 5,
-            name: "Dedi Prasetyo",
-            nisn: "0861231769",
-            class: "11 TKJ 1",
-            major: "TKJ",
-            phone: "082329453192",
-            gender: "Laki-laki",
-            points: 30,
-        },
-    ];
+    };
 
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Data Siswa
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Manajemen Data Siswa
                 </h2>
             }
         >
-            <Head title="Data Siswa" />
+            <Head title="Manajemen Data Siswa" />
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 shadow-md flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                        <FaUsers className="text-indigo-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">
-                            Data Siswa
-                        </h1>
-                    </div>
 
-                    {/* Add Button */}
-                    {/* <button className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition flex items-center space-x-1">
-                        <FaPlus className="text-sm" />
-                        <span>Tambah Siswa</span>
-                    </button> */}
+                {/* 🔷 HERO HEADER */}
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                    style={{
+                        background:
+                            "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center gap-4 text-white">
+                        <FaUsers className="text-3xl hidden md:block" />
+                        <div>
+                            <h1 className="text-2xl font-bold">
+                                Manajemen Siswa
+                            </h1>
+                            <p className="text-sm opacity-80">
+                                Monitoring dan pengelolaan data siswa aktif
+                            </p>
+                        </div>
+                    </div>
 
                     <button
                         onClick={handleExport}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition flex items-center space-x-1"
+                        className="bg-white text-[#002A8C] px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
                     >
-                        <FaFileExport className="text-sm" />
-                        <span>Export Data</span>
+                        <FaFileExport />
+                        Export Data
                     </button>
                 </div>
 
-                {/* Search Bar */}
-                <div className="mb-6 bg-white rounded-xl shadow-lg p-4">
-                    <div className="relative">
-                        <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                {/* 📊 STATISTICS */}
+                <div className="grid md:grid-cols-3 gap-6 mb-6">
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                            Total Siswa
+                        </p>
+                        <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                            {siswa.total}
+                        </p>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                            Siswa Berprestasi (≥100 Point)
+                        </p>
+                        <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                            {siswa.data.filter(s => s.point >= 100).length}
+                        </p>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                            Rata-rata Point
+                        </p>
+                        <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                            {siswa.data.length > 0
+                                ? Math.round(
+                                      siswa.data.reduce(
+                                          (a, b) => a + b.point,
+                                          0,
+                                      ) / siswa.data.length,
+                                  )
+                                : 0}
+                        </p>
+                    </div>
+                </div>
+
+                {/* 🔍 SEARCH */}
+                <div className="bg-white p-4 rounded-2xl shadow-md mb-6 flex items-center gap-4">
+                    <div className="relative flex-1">
+                        <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Cari nama, NISN, atau kelas..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                            placeholder="Cari nama, NISN, kelas..."
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#002A8C] focus:border-transparent"
                         />
                     </div>
                 </div>
 
-                {/* Table */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+                {/* 📋 TABLE */}
+                <div className="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        No
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        Nama
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        NISN
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        Kelas
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        Jurusan
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        No. HP
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
-                                        Poin
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                                    >
+                            <thead
+                                style={{
+                                    background:
+                                        "linear-gradient(90deg, #002A8C, #4C0182)",
+                                }}
+                            >
+                                <tr className="text-white text-xs uppercase tracking-wider">
+                                    <th className="px-6 py-3">No</th>
+                                    <th className="px-6 py-3">Nama</th>
+                                    <th className="px-6 py-3">NISN</th>
+                                    <th className="px-6 py-3">Kelas</th>
+                                    <th className="px-6 py-3">Jurusan</th>
+                                    <th className="px-6 py-3">Point</th>
+                                    <th className="px-6 py-3 text-center">
                                         Aksi
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
-                                {siswa.data.map((s, index) => (
-                                    <tr
-                                        key={s.id}
-                                        className="hover:bg-gray-50 transition"
-                                    >
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {index + 1}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">
-                                            <div className="flex items-center">
-                                                <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs font-medium text-gray-700">
-                                                    {s.nama.charAt(0)}
-                                                </div>
-                                                <div className="ml-2">
-                                                    <div className="text-sm font-medium text-gray-900">
-                                                        {s.nama}
-                                                    </div>
-                                                    <div className="text-xs text-gray-500">
-                                                        {s.jenis_kelamin}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {s.username}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {s.kelas}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                                {s.jurusan}
-                                            </span>
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {s.nomor_telepon}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm">
-                                            <span
-                                                className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                                                    s.point >= 100
-                                                        ? "bg-green-100 text-green-800"
-                                                        : s.point >= 50
-                                                        ? "bg-yellow-100 text-yellow-800"
-                                                        : "bg-gray-100 text-gray-800"
-                                                }`}
-                                            >
-                                                {s.point} Point
-                                            </span>
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <div className="flex space-x-2">
-                                                <button className="text-indigo-600 hover:text-indigo-900">
-                                                    <FaEdit />
-                                                </button>
-                                                <button className="text-red-600 hover:text-red-900">
-                                                    <FaTrash />
-                                                </button>
-                                            </div>
+
+                            <tbody className="divide-y divide-gray-200">
+                                {siswa.data.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={7}
+                                            className="px-6 py-16 text-center text-gray-500"
+                                        >
+                                            <FaUsers className="mx-auto text-5xl mb-4 text-gray-300" />
+                                            Belum ada data siswa.
                                         </td>
                                     </tr>
-                                ))}
+                                ) : (
+                                    siswa.data.map((s, index) => (
+                                        <tr
+                                            key={s.id}
+                                            className="hover:bg-gray-50 transition"
+                                        >
+                                            <td className="px-6 py-4 text-sm">
+                                                {index + 1}
+                                            </td>
+
+                                            <td className="px-6 py-4">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="h-9 w-9 rounded-full bg-[#002A8C]/10 text-[#002A8C] flex items-center justify-center font-semibold">
+                                                        {s.nama.charAt(0)}
+                                                    </div>
+                                                    <div>
+                                                        <div className="font-medium text-gray-800">
+                                                            {s.nama}
+                                                        </div>
+                                                        <div className="text-xs text-gray-500">
+                                                            {s.jenis_kelamin}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <td className="px-6 py-4 text-gray-600">
+                                                {s.username}
+                                            </td>
+
+                                            <td className="px-6 py-4 text-gray-600">
+                                                {s.kelas}
+                                            </td>
+
+                                            <td className="px-6 py-4">
+                                                <span className="px-2 py-1 text-xs rounded-full bg-[#002A8C]/10 text-[#002A8C] font-medium">
+                                                    {s.jurusan}
+                                                </span>
+                                            </td>
+
+                                            <td className="px-6 py-4">
+                                                <span className="px-2 py-1 text-xs rounded-full bg-[#4C0182]/10 text-[#4C0182] font-semibold flex items-center gap-1 w-fit">
+                                                    <FaStar className="text-xs" />
+                                                    {s.point}
+                                                </span>
+                                            </td>
+
+                                            <td className="px-6 py-4 text-center">
+                                                <div className="flex justify-center gap-3">
+                                                    <button className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition">
+                                                        <FaTrash />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                {/* Pagination Placeholder */}
-                <div className="mt-6 flex justify-center">
-                    <nav className="inline-flex rounded-md shadow">
-                        <a
-                            href="#"
-                            className="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                        >
-                            Previous
-                        </a>
-                        <a
-                            href="#"
-                            className="px-4 py-2 bg-indigo-600 border border-indigo-600 text-sm font-medium text-white"
-                        >
-                            1
-                        </a>
-                        <a
-                            href="#"
-                            className="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                        >
-                            2
-                        </a>
-                        <a
-                            href="#"
-                            className="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                        >
-                            3
-                        </a>
-                        <a
-                            href="#"
-                            className="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                        >
-                            Next
-                        </a>
-                    </nav>
-                </div>
-
-                {/* Footer Note */}
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Kelola data siswa secara berkala untuk memastikan akurasi
-                    informasi.
+                <div className="mt-8 text-center text-sm text-gray-400">
+                    E-Pustaka • Role Admin
                 </div>
             </div>
         </AuthenticatedLayout>

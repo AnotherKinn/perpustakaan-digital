@@ -50,15 +50,17 @@ export default function IndexDaftarBuku({ books }: BookProps) {
 
             <div className="px-4 sm:px-6 lg:px-8 py-6">
                 {/* Header */}
-                <div className="mb-6 flex items-center gap-3 bg-gradient-to-r from-blue-50 to-indigo-50 p-5 rounded-xl shadow">
-                    <FaBook className="text-blue-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">
-                        Katalog Buku Perpustakaan
+                <div className="mb-8">
+                    <h1 className="text-3xl font-bold text-gray-900">
+                        Katalog Buku
                     </h1>
+                    <p className="text-gray-500 mt-1">
+                        Temukan dan pinjam buku favoritmu dari perpustakaan
+                    </p>
                 </div>
 
                 {/* Search */}
-                <div className="mb-6 bg-white rounded-xl shadow p-4">
+                <div className="mb-8 bg-white rounded-2xl border shadow-sm p-4">
                     <div className="relative">
                         <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
@@ -66,19 +68,18 @@ export default function IndexDaftarBuku({ books }: BookProps) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Cari judul atau penulis buku..."
-                            className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                            className="w-full pl-10 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
                         />
                     </div>
                 </div>
 
                 {/* Grid Buku */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
                     {filteredBooks.map((book) => (
                         <div
                             key={book.id}
-                            className="group bg-white rounded-2xl shadow-md overflow-hidden
-             transition-all duration-300 ease-out
-             hover:-translate-y-2 hover:shadow-2xl"
+                            className="group bg-white rounded-2xl border shadow-sm overflow-hidden
+transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                         >
                             {/* Cover */}
                             <div className="relative h-64 overflow-hidden">
@@ -111,11 +112,11 @@ export default function IndexDaftarBuku({ books }: BookProps) {
 
                             {/* Info */}
                             <div className="p-5 space-y-3">
-                                <h3 className="font-semibold text-gray-800 line-clamp-2">
+                                <h3 className="font-semibold text-gray-900 line-clamp-2 text-sm">
                                     {book.judul}
                                 </h3>
 
-                                <p className="text-sm text-gray-500">
+                                <p className="text-xs text-gray-500">
                                     {book.penulis}
                                 </p>
 
@@ -136,12 +137,12 @@ export default function IndexDaftarBuku({ books }: BookProps) {
                                         "siswa.daftar-buku.show",
                                         book.id,
                                     )}
-                                    className={`block text-center mt-4 py-2 rounded-lg font-medium
-                transition-all duration-300 ${
-                    book.stok === 0
-                        ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                        : "bg-blue-600 text-white hover:bg-blue-700"
-                }`}
+                                    className={`block text-center mt-4 py-2.5 rounded-xl text-sm font-semibold
+transition-all duration-300 ${
+                                        book.stok === 0
+                                            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                                            : "bg-blue-600 text-white hover:bg-blue-700"
+                                    }`}
                                 >
                                     Lihat Detail
                                 </Link>
@@ -152,8 +153,10 @@ export default function IndexDaftarBuku({ books }: BookProps) {
 
                 {/* Empty State */}
                 {filteredBooks.length === 0 && (
-                    <div className="text-center py-16 text-gray-500">
-                        Tidak ada buku yang sesuai dengan pencarian.
+                    <div className="text-center py-20">
+                        <p className="text-gray-500">
+                            Tidak ada buku yang sesuai dengan pencarian.
+                        </p>
                     </div>
                 )}
 

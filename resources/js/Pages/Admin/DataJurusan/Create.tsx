@@ -1,7 +1,6 @@
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
-import { FaGraduationCap, FaSave, FaTimes } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
 
 export default function CreateJurusan() {
     const { data, setData, post, processing, errors } = useForm({
@@ -16,58 +15,72 @@ export default function CreateJurusan() {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Tambah Jurusan
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Tambah Data Jurusan
                 </h2>
             }
         >
             <Head title="Tambah Jurusan" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
-                {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaGraduationCap className="text-orange-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Tambah Jurusan</h1>
-                </div>
+            <div className="max-w-3xl mx-auto mt-8">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
 
-                {/* Form */}
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <form onSubmit={submit}>
-                        <div className="grid grid-cols-1 gap-6">
-                            {/* Nama Jurusan */}
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Nama Jurusan *
-                                </label>
-                                <input
-                                    type="text"
-                                    placeholder="Contoh: PPLG"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                                    value={data.nama_jurusan}
-                                    onChange={(e) => setData("nama_jurusan", e.target.value)}
-                                />
-                                {errors.nama_jurusan && <p className="mt-1 text-sm text-red-600">{errors.nama_jurusan}</p>}
-                            </div>
+                    {/* HEADER */}
+                    <div className="bg-gradient-to-r from-[#002A8C] to-[#4C0182] px-6 py-5">
+                        <h1 className="text-white text-lg font-semibold">
+                            Form Tambah Jurusan
+                        </h1>
+                        <p className="text-white/80 text-sm mt-1">
+                            Pastikan nama jurusan sesuai dengan struktur resmi sekolah.
+                        </p>
+                    </div>
+
+                    {/* BODY */}
+                    <form onSubmit={submit} className="p-8 space-y-6">
+
+                        {/* NAMA JURUSAN */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Nama Jurusan *
+                            </label>
+                            <input
+                                type="text"
+                                value={data.nama_jurusan}
+                                onChange={(e) => setData("nama_jurusan", e.target.value)}
+                                placeholder="Contoh: PPLG"
+                                className={`w-full px-4 py-3 rounded-xl border transition-all duration-200
+                                ${
+                                    errors.nama_jurusan
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                                        : "border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                                }`}
+                            />
+                            {errors.nama_jurusan && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.nama_jurusan}
+                                </p>
+                            )}
                         </div>
 
-                        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-end">
+                        {/* BUTTONS */}
+                        <div className="flex justify-end gap-3 pt-4 border-t">
                             <button
                                 type="button"
                                 onClick={() => history.back()}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-1"
+                                className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition"
                             >
-                                <FaTimes className="text-sm" />
-                                <span>Batal</span>
+                                Batal
                             </button>
+
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center space-x-1 disabled:opacity-75"
                                 disabled={processing}
+                                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#002A8C] to-[#4C0182] text-white font-medium hover:opacity-90 transition disabled:opacity-70"
                             >
-                                <FaSave className="text-sm" />
-                                <span>Simpan</span>
+                                Simpan
                             </button>
                         </div>
+
                     </form>
                 </div>
             </div>

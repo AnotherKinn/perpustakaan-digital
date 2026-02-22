@@ -10,30 +10,36 @@ use Inertia\Inertia;
 
 class WalikelasController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $walikelas = Walikelas::with('kelas')
-        ->paginate(10);
+            ->paginate(10);
 
         return Inertia::render('Admin/DataWalikelas/Index', [
             'walikelas' => $walikelas
         ]);
     }
 
-    public function create() {
+    public function create()
+    {
         $kelas = Kelas::select('id', 'nama_kelas')->get();
         return Inertia::render('Admin/DataWalikelas/Create', [
             'kelas' => $kelas
         ]);
     }
 
-    public function edit(Walikelas $walikelas, Kelas $kelas) {
+    public function edit(Walikelas $walikelas)
+    {
+        $kelas = Kelas::select('id', 'nama_kelas')->get();
+
         return Inertia::render('Admin/DataWalikelas/Edit', [
             'walikelas' => $walikelas,
             'kelas' => $kelas
         ]);
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $validated = $request->validate([
             'kelas_id' => 'required|exists:kelas,id',
             'nama_walikelas' => 'required|string|max:255',
@@ -44,7 +50,8 @@ class WalikelasController extends Controller
         return to_route('admin.data-walikelas')->with('success', 'Walikelas berhasil ditambahkan.');
     }
 
-    public function update(Request $request, Walikelas $walikelas) {
+    public function update(Request $request, Walikelas $walikelas)
+    {
         $validated = $request->validate([
             'kelas_id' => 'required|exists:kelas,id',
             'nama_walikelas' => 'required|string|max:255',
@@ -55,7 +62,8 @@ class WalikelasController extends Controller
         return to_route('admin.data-walikelas')->with('success', 'Walikelas berhasil diperbarui.');
     }
 
-    public function destroy(Walikelas $walikelas) {
+    public function destroy(Walikelas $walikelas)
+    {
         $walikelas->delete();
 
         return to_route('admin.data-walikelas')->with('success', 'Walikelas berhasil dihapus.');

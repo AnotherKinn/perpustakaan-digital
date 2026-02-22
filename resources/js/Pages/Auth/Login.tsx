@@ -28,39 +28,44 @@ export default function Login({ status }: { status?: string }) {
         <GuestLayout>
             <Head title="Login" />
 
-            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4">
-                <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 rounded-2xl shadow-xl overflow-hidden bg-white">
+            <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+                <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 bg-white rounded-3xl shadow-2xl overflow-hidden">
 
                     {/* LEFT SIDE */}
-                    <div className="hidden lg:flex flex-col justify-center bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-10">
-                        <h1 className="text-3xl font-bold mb-4">Perpustakaan Digital</h1>
-                        <p className="text-base text-blue-100 mb-8">
-                            Akses ilmu pengetahuan kapan saja dan di mana saja.
+                    <div className="hidden lg:flex flex-col justify-center p-12 text-white bg-gradient-to-r from-[#002A8C] to-[#4C0182]">
+                        <h1 className="text-4xl font-bold mb-6 leading-tight">
+                            Perpustakaan Digital
+                        </h1>
+
+                        <p className="text-white/90 text-lg mb-10">
+                            Akses buku, kelola peminjaman, dan temukan
+                            pengetahuan tanpa batas di mana saja dan kapan saja.
                         </p>
 
-                        <img
-                            src="https://via.placeholder.com/500x300/FFFFFF/000000?text=Digital+Library"
-                            alt="Ilustrasi"
-                            className="rounded-xl shadow-lg"
-                        />
+                        {/* <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <p className="text-sm text-white/80">
+                                Sistem manajemen perpustakaan modern untuk
+                                memudahkan siswa dan admin dalam mengelola buku.
+                            </p>
+                        </div> */}
                     </div>
 
                     {/* RIGHT SIDE */}
-                    <div className="p-8 lg:p-10">
-                        <h2 className="text-2xl font-semibold text-gray-800 mb-2">
+                    <div className="p-8 lg:p-12">
+                        <h2 className="text-3xl font-semibold text-gray-800 mb-2">
                             Selamat Datang
                         </h2>
-                        <p className="text-sm text-gray-500 mb-6">
-                            Silakan login untuk melanjutkan
+                        <p className="text-sm text-gray-500 mb-8">
+                            Silakan login untuk melanjutkan ke sistem
                         </p>
 
                         {status && (
-                            <div className="mb-4 text-sm text-green-600 bg-green-50 px-4 py-2 rounded-lg">
+                            <div className="mb-4 text-sm text-green-700 bg-green-50 px-4 py-2 rounded-lg">
                                 {status}
                             </div>
                         )}
 
-                        <form onSubmit={submit} className="space-y-4">
+                        <form onSubmit={submit} className="space-y-5">
                             {/* Username */}
                             <div>
                                 <InputLabel htmlFor="username" value="NISN" />
@@ -68,7 +73,7 @@ export default function Login({ status }: { status?: string }) {
                                     id="username"
                                     type="text"
                                     value={data.username}
-                                    className="mt-1 block w-full rounded-lg transition focus:ring-2 focus:ring-blue-500"
+                                    className="mt-1 block w-full rounded-xl border-gray-300 focus:border-[#002A8C] focus:ring-2 focus:ring-[#002A8C]/30 transition"
                                     onChange={(e) =>
                                         setData('username', e.target.value)
                                     }
@@ -85,7 +90,7 @@ export default function Login({ status }: { status?: string }) {
                                     id="password"
                                     type="password"
                                     value={data.password}
-                                    className="mt-1 block w-full rounded-lg transition focus:ring-2 focus:ring-blue-500"
+                                    className="mt-1 block w-full rounded-xl border-gray-300 focus:border-[#002A8C] focus:ring-2 focus:ring-[#002A8C]/30 transition"
                                     onChange={(e) =>
                                         setData('password', e.target.value)
                                     }
@@ -95,35 +100,36 @@ export default function Login({ status }: { status?: string }) {
                             </div>
 
                             {/* Remember */}
-                            <div className="flex items-center justify-between">
+                            {/* <div className="flex items-center justify-between">
                                 <label className="flex items-center text-sm text-gray-600">
                                     <Checkbox
                                         checked={data.remember}
                                         onChange={(e) =>
                                             setData('remember', e.target.checked)
                                         }
+                                        className="text-[#002A8C] focus:ring-[#002A8C]"
                                     />
                                     <span className="ml-2">Ingat saya</span>
                                 </label>
 
                                 <Link
                                     href={route('password.request')}
-                                    className="text-sm text-blue-600 hover:underline"
+                                    className="text-sm font-medium bg-gradient-to-r from-[#002A8C] to-[#4C0182] bg-clip-text text-transparent hover:opacity-80"
                                 >
                                     Lupa password?
                                 </Link>
-                            </div>
+                            </div> */}
 
                             {/* Button */}
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium transition-all duration-200
-                                    ${
-                                        processing
-                                            ? 'bg-blue-400 cursor-not-allowed'
-                                            : 'bg-blue-600 hover:bg-blue-700 hover:shadow-md'
-                                    } text-white`}
+                                className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium transition-all duration-300 text-white
+                                ${
+                                    processing
+                                        ? 'bg-gray-400 cursor-not-allowed'
+                                        : 'bg-gradient-to-r from-[#002A8C] to-[#4C0182] hover:opacity-90 hover:shadow-lg'
+                                }`}
                             >
                                 {processing && (
                                     <FaSpinner className="animate-spin" />
@@ -132,11 +138,11 @@ export default function Login({ status }: { status?: string }) {
                             </button>
                         </form>
 
-                        <p className="text-sm text-center text-gray-600 mt-6">
+                        <p className="text-sm text-center text-gray-600 mt-8">
                             Belum punya akun?{' '}
                             <Link
                                 href={route('register')}
-                                className="text-blue-600 hover:underline font-medium"
+                                className="font-semibold bg-gradient-to-r from-[#002A8C] to-[#4C0182] bg-clip-text text-transparent hover:opacity-80"
                             >
                                 Daftar sekarang
                             </Link>
@@ -146,9 +152,9 @@ export default function Login({ status }: { status?: string }) {
 
                 {/* Loading Overlay */}
                 {processing && (
-                    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 transition-opacity">
-                        <div className="bg-white rounded-xl p-6 text-center animate-pulse">
-                            <FaSpinner className="animate-spin text-blue-600 text-3xl mx-auto mb-3" />
+                    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+                        <div className="bg-white rounded-2xl p-6 text-center shadow-xl">
+                            <FaSpinner className="animate-spin text-3xl mx-auto mb-3 text-[#002A8C]" />
                             <p className="text-sm text-gray-600">
                                 Mengautentikasi akun...
                             </p>

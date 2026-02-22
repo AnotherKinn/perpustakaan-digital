@@ -1,8 +1,14 @@
 // resources/js/Pages/Petugas/ValidasiPeminjaman/Index.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { formatDate } from '@/utils/getFormatDate';
-import { Head, Link } from '@inertiajs/react';
-import { FaClipboardCheck, FaSearch, FaBook, FaUser, FaClock } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { formatDate } from "@/utils/getFormatDate";
+import { Head, Link } from "@inertiajs/react";
+import {
+    FaClipboardCheck,
+    FaSearch,
+    FaBook,
+    FaUser,
+    FaClock,
+} from "react-icons/fa";
 
 type dataPeminjaman = {
     id: number;
@@ -13,7 +19,8 @@ type dataPeminjaman = {
     penulis: string;
     tanggal_peminjaman: string;
     jumlah: number;
-}
+    cover: string;
+};
 
 type Paginated<T> = {
     data: T[];
@@ -25,12 +32,12 @@ type Paginated<T> = {
     url: string | null;
     label: string;
     active: boolean;
-}
+};
 
 type PageProps = {
     peminjaman: Paginated<dataPeminjaman>;
-}
-export default function IndexValidasiPeminjaman({peminjaman}: PageProps) {
+};
+export default function IndexValidasiPeminjaman({ peminjaman }: PageProps) {
     // Dummy data: permintaan menunggu validasi
     // const pendingdatauests = [
     //     {
@@ -61,7 +68,7 @@ export default function IndexValidasiPeminjaman({peminjaman}: PageProps) {
     //         quantity: 2,
     //     },
     // ];
-    console.log(peminjaman.data)
+    console.log(peminjaman);
 
     return (
         <AuthenticatedLayout
@@ -75,13 +82,20 @@ export default function IndexValidasiPeminjaman({peminjaman}: PageProps) {
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
                 {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="flex items-center space-x-3">
-                        <FaClipboardCheck className="text-blue-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">Validasi Peminjaman Buku</h1>
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex justify-between items-center"
+                    style={{
+                        background: "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center space-x-3 text-white">
+                        <FaClipboardCheck className="text-2xl" />
+                        <h1 className="text-xl font-bold md:text-2xl">
+                            Validasi Data Peminjaman
+                        </h1>
                     </div>
-                    <div className="text-sm text-gray-600 bg-blue-100 px-3 py-1 rounded-full">
-                        {peminjaman.data.length} permintaan menunggu
+                    <div className="hidden md:block text-sm bg-white text-[#002A8C] px-4 py-1 rounded-full font-semibold">
+                        {peminjaman.data.length} Permintaan
                     </div>
                 </div>
 
@@ -101,53 +115,102 @@ export default function IndexValidasiPeminjaman({peminjaman}: PageProps) {
                 {peminjaman.data.length === 0 ? (
                     <div className="bg-white rounded-xl shadow-lg p-12 text-center max-w-2xl mx-auto">
                         <FaClipboardCheck className="mx-auto text-5xl text-gray-300 mb-4" />
-                        <h3 className="text-lg font-medium text-gray-800">Tidak Ada Permintaan</h3>
-                        <p className="text-gray-600">Saat ini tidak ada peminjaman yang menunggu validasi.</p>
+                        <h3 className="text-lg font-medium text-gray-800">
+                            Tidak Ada Permintaan
+                        </h3>
+                        <p className="text-gray-600">
+                            Saat ini tidak ada peminjaman yang menunggu
+                            validasi.
+                        </p>
                     </div>
                 ) : (
                     <div className="space-y-5 max-w-7xl mx-auto">
-                        {peminjaman.data.map((data) => (
-                            <Link
-                                key={data.id}
-                                href={route('petugas.validasi-peminjaman.detail', data.id)}
-                                as="div"
-                                className="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition cursor-pointer"
-                            >
-                                <div className="flex flex-col md:flex-row gap-4">
-                                    <div className="flex-1">
-                                        <div className="flex items-start">
-                                            <div className="bg-gray-300 w-10 h-10 rounded-full flex items-center justify-center text-white font-medium mr-3">
-                                                {data.nama.charAt(0)}
-                                            </div>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                            {peminjaman.data.map((data) => (
+
+                                <div
+                                    key={data.id}
+                                    className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden"
+                                >
+                                    <div className="flex p-4 gap-4">
+                                        {/* Cover Buku */}
+                                        <div className="w-24 h-32 rounded-lg overflow-hidden shadow-md border border-gray-200">
+                                            <img
+                                                src={`/storage/${data.cover}`}
+                                                alt={data.judul}
+                                                className="w-full h-full object-cover"
+                                                onError={(e) => {
+                                                    (
+                                                        e.target as HTMLImageElement
+                                                    ).src =
+                                                        "/images/default-book.png";
+                                                }}
+                                            />
+                                        </div>
+
+                                        {/* Detail */}
+                                        <div className="flex flex-col justify-between flex-1">
                                             <div>
-                                                <h3 className="font-bold text-gray-800">{data.nama}</h3>
-                                                <p className="text-sm text-gray-600">{data.kelas}</p>
+                                                <h3 className="font-bold text-lg text-gray-800">
+                                                    {data.judul}
+                                                </h3>
+                                                <p className="text-sm text-gray-500 mb-2">
+                                                    Oleh {data.penulis}
+                                                </p>
+
+                                                <div className="text-sm text-gray-700 space-y-1">
+                                                    <p>
+                                                        <span className="font-medium">
+                                                            Siswa:
+                                                        </span>{" "}
+                                                        {data.nama}
+                                                    </p>
+                                                    <p>
+                                                        <span className="font-medium">
+                                                            Kelas:
+                                                        </span>{" "}
+                                                        {data.kelas}
+                                                    </p>
+                                                    <p>
+                                                        <span className="font-medium">
+                                                            Jumlah:
+                                                        </span>{" "}
+                                                        {data.jumlah} Eksemplar
+                                                    </p>
+                                                </div>
+
+                                                <p className="text-xs text-gray-500 mt-2">
+                                                    Tanggal Peminjaman :{" "}
+                                                    {formatDate(
+                                                        data.tanggal_peminjaman,
+                                                    )}
+                                                </p>
                                             </div>
-                                        </div>
-                                    </div>
 
-                                    <div className="flex-1">
-                                        <h4 className="font-medium text-gray-800">{data.judul}</h4>
-                                        <p className="text-sm text-gray-600">oleh {data.penulis}</p>
-                                    </div>
-
-                                    <div className="md:w-48 text-right">
-                                        <div className="flex items-center text-sm text-gray-600 mb-1">
-                                            <FaClock className="mr-1" />
-                                            {formatDate(data.tanggal_peminjaman)}
+                                            {/* Button */}
+                                            <Link
+                                                href={route(
+                                                    "petugas.validasi-peminjaman.detail",
+                                                    data.id,
+                                                )}
+                                                className="mt-4 inline-block text-center px-4 py-2 rounded-lg text-white font-medium transition duration-200"
+                                                style={{
+                                                    backgroundColor: "#002A8C",
+                                                }}
+                                            >
+                                                Lihat Detail
+                                            </Link>
                                         </div>
-                                        <span className="inline-block px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                                            {data.jumlah} eksemplar
-                                        </span>
                                     </div>
                                 </div>
-                            </Link>
-                        ))}
+                            ))}
+                        </div>
                     </div>
                 )}
 
                 <div className="mt-8 text-center text-sm text-gray-500">
-                    Klik pada permintaan untuk melihat detail dan melakukan validasi.
+                    Klik pada permintaan untuk melihat detail dan melakukan
+                    validasi.
                 </div>
             </div>
         </AuthenticatedLayout>

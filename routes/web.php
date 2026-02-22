@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PetugasController;
 use App\Http\Controllers\Admin\RiwayatPeminjamanController as AdminRiwayatPeminjamanController;
 use App\Http\Controllers\Admin\VerifikasiBukuController;
 use App\Http\Controllers\Admin\WalikelasController as AdminWalikelasController;
+use App\Http\Controllers\Notifikasi\NotifikasiController;
 use App\Http\Controllers\Petugas\BukuController as PetugasBukuController;
 use App\Http\Controllers\Petugas\DashboardController as DashboardPetugasController;
 use App\Http\Controllers\Petugas\DataPeminjamanController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Siswa\BukuController as SiswaBukuController;
 use App\Http\Controllers\Siswa\RiwayatPeminjamanController as SiswaRiwayatController;
 use App\Http\Controllers\Siswa\BukuSayaController;
 use App\Http\Controllers\Siswa\DashboardController as DashboardSiswaController;
+use App\Http\Controllers\Siswa\EbookController;
 use App\Http\Controllers\Siswa\ProfilController;
 use App\Http\Controllers\Siswa\RiwayatPeminjamanController as SiswaRiwayatPeminjamanController;
 use App\Http\Controllers\Siswa\UlasanController;
@@ -160,8 +162,14 @@ Route::prefix('petugas')->middleware(['auth', 'checkRole:petugas'])->group(funct
     Route::put('/validasi-peminjaman/{peminjaman}/validate', [ValidasiPeminjamanController::class, 'validate'])->name('petugas.validasi-peminjaman.validate');
     Route::put('/validasi-peminjaman/{peminjaman}/reject', [ValidasiPeminjamanController::class, 'reject'])->name('petugas.validasi-peminjaman.reject');
 
-    Route::get('/riwayat-peminjaman', [RiwayatPeminjamanController::class, 'index'])->name('petugas.riwayat-peminjaman');
-    Route::get('/riwayat-peminjaman/export', [RiwayatPeminjamanController::class, 'export'])->name('petugas.riwayat-peminjaman.export');
+    // Route::get('/riwayat-peminjaman', [RiwayatPeminjamanController::class, 'index'])->name('petugas.riwayat-peminjaman');
+
+    // Filter berdasarkan status
+    Route::get('/riwayat-peminjaman', [RiwayatPeminjamanController::class, 'index'])
+        ->name('petugas.riwayat-peminjaman');
+
+    Route::get('/riwayat-peminjaman/export', [RiwayatPeminjamanController::class, 'export'])
+        ->name('petugas.riwayat-peminjaman.export');
 });
 
 
@@ -187,6 +195,10 @@ Route::prefix('siswa')->middleware(['auth', 'checkRole:siswa'])->group(function 
     Route::get('daftar-buku/{buku}/form-peminjaman', [SiswaBukuController::class, 'create'])->name('siswa.peminjaman.create');
     Route::post('/peminjaman', [SiswaBukuController::class, 'store'])->name('siswa.peminjaman.store');
 
+    // Manajemen Route E-Book
+    Route::get('/e-book', [EbookController::class, 'index'])->name('siswa.e-book');
+    Route::get('/e-book/{olid}', [EbookController::class, 'read'])->name('siswa.e-book.read');
+
     // Route Manajemen Ulasan
     Route::post('/ulasan', [SiswaRiwayatPeminjamanController::class, 'storeUlasan'])->name('siswa.ulasan.store');
 
@@ -204,4 +216,16 @@ Route::prefix('siswa')->middleware(['auth', 'checkRole:siswa'])->group(function 
     Route::get('/bukti-peminjaman/{peminjaman}/download', [SiswaRiwayatController::class, 'downloadBukti'])
         ->name('siswa.bukti-peminjaman.download');
 });
+
+// Manajemen Notifikasi
+Route::middleware(['auth'])->group(function () {
+    Route::get('/notifikasi', [NotifikasiController::class, 'index'])
+        ->name('notifikasi.index');
+
+    Route::get('/notifikasi/{id}', [NotifikasiController::class, 'show'])
+        ->name('notifikasi.show');
+    Route::delete('/notifikasi/{id}', [NotifikasiController::class, 'destroy'])
+    ->name('notifikasi.destroy');
+});
+
 require __DIR__ . '/auth.php';

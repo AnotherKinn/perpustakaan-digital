@@ -1,10 +1,22 @@
 // resources/js/Pages/Siswa/Profil.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link } from '@inertiajs/react';
-import { FaUser, FaEdit, FaBook, FaGraduationCap, FaPhone, FaTransgender, FaStar, FaCrown, FaMedal, FaTrophy } from 'react-icons/fa';
-import DashboardFooter from '@/Components/Footer';
-import Footer from '@/Components/Footer';
-import { useState } from 'react';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, Link } from "@inertiajs/react";
+import {
+    FaUser,
+    FaEdit,
+    FaBook,
+    FaGraduationCap,
+    FaPhone,
+    FaTransgender,
+    FaStar,
+    FaCrown,
+    FaMedal,
+    FaTrophy,
+} from "react-icons/fa";
+import DashboardFooter from "@/Components/Footer";
+import Footer from "@/Components/Footer";
+import { useState } from "react";
+import { getInitialName } from "@/utils/getInitialName";
 
 type DataProfilSiswa = {
     id: number;
@@ -18,11 +30,11 @@ type DataProfilSiswa = {
     nomor_telepon: string;
     walikelas: string;
     total_peminjaman: number;
-}
+};
 
 type ProfilProps = {
     dataProfil: DataProfilSiswa;
-}
+};
 
 export default function ProfilSiswa({ dataProfil }: ProfilProps) {
     console.log(dataProfil);
@@ -44,138 +56,159 @@ export default function ProfilSiswa({ dataProfil }: ProfilProps) {
     // Badge logic based on point
     const getBadge = (point: number) => {
         if (point >= 200) {
-            return { name: "Super Reader", icon: <FaCrown className="text-yellow-500" />, color: "bg-yellow-100 text-yellow-800" };
+            return {
+                name: "Super Reader",
+                icon: <FaCrown className="text-yellow-500" />,
+                color: "bg-yellow-100 text-yellow-800",
+            };
         } else if (point >= 150) {
-            return { name: "Pembaca Hebat", icon: <FaTrophy className="text-orange-500" />, color: "bg-orange-100 text-orange-800" };
+            return {
+                name: "Pembaca Hebat",
+                icon: <FaTrophy className="text-orange-500" />,
+                color: "bg-orange-100 text-orange-800",
+            };
         } else if (point >= 100) {
-            return { name: "Pembaca Rajin", icon: <FaMedal className="text-blue-500" />, color: "bg-blue-100 text-blue-800" };
+            return {
+                name: "Pembaca Rajin",
+                icon: <FaMedal className="text-blue-500" />,
+                color: "bg-blue-100 text-blue-800",
+            };
         } else if (point >= 50) {
-            return { name: "Pembaca Aktif", icon: <FaStar className="text-green-500" />, color: "bg-green-100 text-green-800" };
+            return {
+                name: "Pembaca Aktif",
+                icon: <FaStar className="text-green-500" />,
+                color: "bg-green-100 text-green-800",
+            };
         } else {
-            return { name: "Pembaca Baru", icon: <FaBook className="text-gray-500" />, color: "bg-gray-100 text-gray-800" };
+            return {
+                name: "Pembaca Baru",
+                icon: <FaBook className="text-gray-500" />,
+                color: "bg-gray-100 text-gray-800",
+            };
         }
     };
 
     const badge = getBadge(dataProfil.point || 0);
 
     return (
-        <AuthenticatedLayout
-            header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Profil Saya
-                </h2>
-            }
-        >
+        <AuthenticatedLayout>
             <Head title="Profil Saya" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaUser className="text-indigo-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Profil Saya</h1>
-                </div>
+            <div className="p-6 bg-[#002A8C] min-h-screen">
+                {/* Back */}
+                <Link
+                    href={route("dashboard.siswa")}
+                    className="text-white flex items-center gap-2 mb-4"
+                >
+                    ← Kembali
+                </Link>
 
-                {/* Profile Card */}
-                <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-                    <div className="flex flex-col sm:flex-row gap-6 items-start">
-                        {/* Photo & Info */}
-                        <div className="relative">
+                {/* Profile Header Card */}
+                <div className="bg-white rounded-xl p-6 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                        {dataProfil.foto_profil ? (
                             <img
-                                src={dataProfil.foto_profil}
+                                src={`/storage/${dataProfil.foto_profil}`}
                                 alt={dataProfil.nama}
-                                className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md"
+                                className="w-24 h-24 rounded-full object-cover border border-[#002A8C]"
                             />
-                            <Link href={route('siswa.edit-profil')} className="absolute bottom-0 right-0 bg-white p-1 rounded-full shadow-md hover:bg-gray-50 transition">
-                                <FaEdit className="text-gray-600 text-xs" />
-                            </Link>
-                        </div>
+                        ) : (
+                            <div className="w-20 h-20 rounded-full bg-[#002A8C] flex items-center justify-center text-white text-2xl font-semibold">
+                                {getInitialName(dataProfil.nama)}
+                            </div>
+                        )}
 
-                        <div className="flex-1">
-                            <h2 className="text-xl font-bold text-gray-800">{dataProfil.nama}</h2>
-                            <p className="text-gray-600">NISN: {dataProfil.nisn}</p>
+                        <div>
+                            <h2 className="text-lg font-semibold">
+                                {dataProfil.nama}
+                            </h2>
+                            <p className="text-sm text-gray-600">
+                                NISN : {dataProfil.nisn}
+                            </p>
 
-                            {/* point Badge */}
-                            <div className="mt-3 flex items-center space-x-2">
-                                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${badge.color}`}>
-                                    {badge.icon}
-                                    <span className="ml-1">{badge.name}</span>
+                            <div className="flex items-center gap-3 mt-2 text-sm">
+                                <span
+                                    className={`px-3 flex gap-3 items-center py-1 rounded-full ${badge.color}`}
+                                >
+                                    {badge.icon} {badge.name}
                                 </span>
-                                <span className="text-sm text-gray-600">• {dataProfil.point} Point</span>
+                                <span>• {dataProfil.point ?? 0} Point</span>
                             </div>
                         </div>
                     </div>
+
+                    <Link
+                        href={route("siswa.edit-profil")}
+                        className="bg-[#002A8C] text-white px-4 py-2 rounded-lg text-sm text-center"
+                    >
+                        Edit Profile
+                    </Link>
                 </div>
 
-                {/* Data Diri Section */}
-                <div className="mb-8">
-                    <h3 className="font-semibold text-lg text-gray-800 mb-4">Data Diri</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaGraduationCap className="text-gray-500" />
-                                <span className="text-sm text-gray-600">Kelas</span>
+                {/* Content */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    {/* Data Diri */}
+                    <div className="bg-white rounded-xl p-6">
+                        <h3 className="font-semibold mb-4">Data Diri</h3>
+                        <div className="space-y-2 text-sm">
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    Kelas
+                                </span>
+                                <span>: {dataProfil.kelas}</span>
                             </div>
-                            <p className="font-medium text-gray-800">{dataProfil.kelas}</p>
-                        </div>
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaBook className="text-gray-500" />
-                                <span className="text-sm text-gray-600">Jurusan</span>
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    Jurusan
+                                </span>
+                                <span>: {dataProfil.jurusan}</span>
                             </div>
-                            <p className="font-medium text-gray-800">{dataProfil.jurusan}</p>
-                        </div>
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaTransgender className="text-gray-500" />
-                                <span className="text-sm text-gray-600">Jenis Kelamin</span>
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    Jenis Kelamin
+                                </span>
+                                <span>: {dataProfil.jenis_kelamin}</span>
                             </div>
-                            <p className="font-medium text-gray-800">{dataProfil.jenis_kelamin}</p>
-                        </div>
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaPhone className="text-gray-500" />
-                                <span className="text-sm text-gray-600">No. Handphone</span>
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    No. Handphone
+                                </span>
+                                <span>: {dataProfil.nomor_telepon}</span>
                             </div>
-                            <p className="font-medium text-gray-800">{dataProfil.nomor_telepon}</p>
                         </div>
                     </div>
-                </div>
 
-                {/* Informasi Tambahan */}
-                <div className="mb-8">
-                    <h3 className="font-semibold text-lg text-gray-800 mb-4">Informasi Tambahan</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="bg-blue-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaGraduationCap className="text-blue-500" />
-                                <span className="text-sm text-blue-700">Wali Kelas</span>
+                    {/* Informasi Tambahan */}
+                    <div className="bg-white rounded-xl p-6">
+                        <h3 className="font-semibold mb-4">
+                            Informasi Tambahan
+                        </h3>
+                        <div className="space-y-2 text-sm">
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    Walikelas
+                                </span>
+                                <span>: {dataProfil.walikelas}</span>
                             </div>
-                            <p className="font-medium text-blue-800">{dataProfil.walikelas}</p>
-                        </div>
-                        <div className="bg-green-50 p-4 rounded-lg">
-                            <div className="flex items-center space-x-2">
-                                <FaBook className="text-green-500" />
-                                <span className="text-sm text-green-700">Total Buku Dipinjam</span>
+                            <div className="flex">
+                                <span className="w-40 text-gray-500">
+                                    Total Buku Dipinjam
+                                </span>
+                                <span>
+                                    : {dataProfil.total_peminjaman ?? 0} Buku
+                                </span>
                             </div>
-                            {
-                                dataProfil.total_peminjaman === null ? (
-                                    <p className="font-medium text-green-800">0</p>
-                                ) : (
-                                    <p className="font-medium text-green-800">{dataProfil.total_peminjaman}</p>
-                                )
-                            }
                         </div>
                     </div>
                 </div>
 
                 {/* Footer Note */}
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Perbarui profilmu secara berkala untuk memastikan data selalu akurat.
+                <div className="bg-[#002A8C] text-white text-center text-sm mt-10 p-6 rounded-xl">
+                    Halaman ini menampilkan informasi akun dan aktivitas Anda
+                    dalam sistem. Pastikan data pribadi selalu diperbarui agar
+                    layanan berjalan optimal.
                 </div>
             </div>
-
-            {/* Footer */}
-            <Footer />
         </AuthenticatedLayout>
     );
 }

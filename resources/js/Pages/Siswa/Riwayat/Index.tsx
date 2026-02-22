@@ -171,125 +171,117 @@ export default function RiwayatPeminjaman({ books }: BookProps) {
                 </div>
 
                 {/* History List */}
-                <div className="space-y-5">
+                {/* History Card Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {books.map((item) => {
                         const config = getStatusConfig(item.status);
+
                         return (
                             <div
                                 key={item.id}
-                                className={`bg-white rounded-xl shadow-md p-5 ${config.border} hover:shadow-lg transition`}
+                                className="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition p-4 flex gap-4"
                             >
-                                <div className="flex flex-col md:flex-row gap-4">
-                                    {/* Icon */}
-                                    <div className="flex-shrink-0 bg-gray-50 p-3 rounded-full">
-                                        {config.icon}
-                                    </div>
+                                {/* === COVER === */}
+                                <div className="w-24 h-36 flex-shrink-0 overflow-hidden rounded-xl bg-gray-100">
+                                    {item.cover ? (
+                                        <img
+                                            src={`/storage/${item.cover}`}
+                                            alt={item.judul}
+                                            className="w-full h-full object-cover"
+                                            onError={(e) => {
+                                                (
+                                                    e.target as HTMLImageElement
+                                                ).src =
+                                                    "https://via.placeholder.com/150x220?text=No+Cover";
+                                            }}
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center">
+                                            <FaBook className="text-gray-400 text-3xl" />
+                                        </div>
+                                    )}
+                                </div>
 
-                                    {/* Book Info */}
-                                    <div className="flex-1">
-                                        <h3 className="font-bold text-lg text-gray-800">
+                                {/* === CONTENT === */}
+                                <div className="flex flex-col flex-1 justify-between">
+                                    {/* Top */}
+                                    <div>
+                                        <h3 className="font-semibold text-gray-900 line-clamp-2">
                                             {item.judul}
                                         </h3>
-                                        <p className="text-sm text-gray-600">
+                                        <p className="text-sm text-gray-500 mb-2">
                                             oleh {item.penulis}
                                         </p>
 
-                                        <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                                            <div className="flex flex-col">
-                                                <div className="flex">
-                                                    <FaCalendarAlt className="text-gray-500 mr-1" />
-                                                    <span className="text-gray-700">
-                                                        Pinjam:{" "}
-                                                        {formatDate(
-                                                            item.tanggal_pinjam,
-                                                        )}
-                                                    </span>
-                                                </div>
-                                                <div className="flex">
-                                                    <FaCalendarAlt className="text-gray-500 mr-1" />
-                                                    <span className="text-gray-700">
-                                                        Jatuh Tempo:{" "}
-                                                        {formatDate(
-                                                            item.tanggal_jatuh_tempo,
-                                                        )}
-                                                    </span>
-                                                </div>
+                                        {/* Tanggal */}
+                                        <div className="text-xs text-gray-600 space-y-1">
+                                            <div>
+                                                <strong>Pinjam:</strong>{" "}
+                                                {formatDate(
+                                                    item.tanggal_pinjam,
+                                                )}
                                             </div>
-                                            {item.tanggal_kembali && (
-                                                <div className="flex items-center col-span-2">
-                                                    <FaCheckCircle className="text-green-500 mr-1" />
-                                                    <span className="text-gray-700">
-                                                        Dikembalikan:{" "}
-                                                        {formatDate(
-                                                            item.tanggal_kembali,
-                                                        )}
-                                                    </span>
-                                                </div>
-                                            )}
+                                            <div>
+                                                <strong>Jatuh Tempo:</strong>{" "}
+                                                {formatDate(
+                                                    item.tanggal_jatuh_tempo,
+                                                )}
+                                            </div>
                                         </div>
+                                    </div>
 
-                                        {/* Status Badge */}
-                                        <div className="mt-3">
-                                            <span
-                                                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${config.badgeClass}`}
+                                    {/* Bottom */}
+                                    <div className="mt-3 flex items-center justify-between">
+                                        {/* Status */}
+                                        <span
+                                            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${config.badgeClass}`}
+                                        >
+                                            {config.icon}
+                                            {formatStatus(item.status)}
+                                        </span>
+
+                                        {/* Aksi */}
+                                        {item.status === "menunggu_validasi" ? (
+                                            <button
+                                                onClick={() =>
+                                                    openProofModal(item)
+                                                }
+                                                className="text-xs px-3 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
                                             >
-                                                {formatStatus(item.status)}
-                                            </span>
-                                        </div>
-
-                                        {/* Aksi Dinamis */}
-                                        <div className="mt-3 flex flex-wrap gap-2">
-                                            {item.status ===
-                                            "menunggu_validasi" ? (
+                                                Lihat Bukti
+                                            </button>
+                                        ) : canReview(item) ? (
+                                            item.rating > 0 ? (
+                                                <div className="flex">
+                                                    {[...Array(5)].map(
+                                                        (_, i) => (
+                                                            <FaStar
+                                                                key={i}
+                                                                className={`text-sm ${
+                                                                    i <
+                                                                    item.rating
+                                                                        ? "text-yellow-500"
+                                                                        : "text-gray-300"
+                                                                }`}
+                                                            />
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ) : (
                                                 <button
                                                     onClick={() =>
-                                                        openProofModal(item)
+                                                        openReviewModal(item)
                                                     }
-                                                    className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition flex items-center"
+                                                    className="text-xs px-3 py-1 rounded-lg bg-yellow-500 text-white hover:bg-yellow-600"
                                                 >
-                                                    <FaFileAlt className="mr-1" />{" "}
-                                                    Lihat Bukti
+                                                    Beri Ulasan
                                                 </button>
-                                            ) : canReview(item) ? (
-                                                item.rating > 0 ? (
-                                                    <div className="flex items-center">
-                                                        <span className="text-sm text-gray-600 mr-2">
-                                                            Ratingmu:
-                                                        </span>
-                                                        <div className="flex">
-                                                            {[...Array(5)].map(
-                                                                (_, i) => (
-                                                                    <FaStar
-                                                                        key={i}
-                                                                        className={`text-sm ${
-                                                                            i <
-                                                                            item.rating!
-                                                                                ? "text-yellow-500"
-                                                                                : "text-gray-300"
-                                                                        }`}
-                                                                    />
-                                                                ),
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                ) : (
-                                                    <button
-                                                        onClick={() =>
-                                                            openReviewModal(
-                                                                item,
-                                                            )
-                                                        }
-                                                        className="px-3 py-1 bg-yellow-600 text-white text-sm rounded-lg hover:bg-yellow-700 transition"
-                                                    >
-                                                        Beri Ulasan
-                                                    </button>
-                                                )
-                                            ) : (
-                                                <span className="text-sm text-gray-600">
-                                                    Aksi tidak tersedia.
-                                                </span>
-                                            )}
-                                        </div>
+                                            )
+                                        ) : (
+                                            <span className="text-xs text-gray-400">
+                                                Tidak ada aksi
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
                             </div>

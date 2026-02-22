@@ -1,8 +1,13 @@
-// resources/js/Pages/Petugas/DataKategori/Edit.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
-import { FaTag, FaSave, FaTimes } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
+import {
+    FaSave,
+    FaTimes,
+    FaFacebookF,
+    FaInstagram,
+    FaLinkedin,
+} from "react-icons/fa";
 
 type Kategori = {
     id: number;
@@ -26,55 +31,67 @@ export default function EditKategori({ kategori }: Props) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
+                <h2 className="text-xl font-semibold text-gray-800">
                     Edit Kategori
                 </h2>
             }
         >
             <Head title="Edit Kategori" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
-                {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaTag className="text-purple-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Edit Kategori</h1>
-                </div>
+            <div className="max-w-3xl mx-auto mt-8">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                    {/* Header */}
+                    <div className="bg-gradient-to-r from-[#4C0182] to-[#002A8C] px-6 py-5">
+                        <h1 className="text-white text-lg font-semibold">
+                            Form Edit Kategori
+                        </h1>
+                        <p className="text-white/80 text-sm mt-1">
+                            Perbarui nama kategori dengan benar.
+                        </p>
+                    </div>
 
-                {/* Form */}
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <form onSubmit={submit}>
-                        <div className="mb-6">
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Nama Kategori
+                    {/* Body */}
+                    <form onSubmit={submit} className="p-8 space-y-6">
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Nama Kategori *
                             </label>
                             <input
                                 type="text"
-                                placeholder="Contoh: Fiksi, Sejarah, Pemrograman"
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                                 value={data.nama_kategori}
-                                onChange={(e) => setData("nama_kategori", e.target.value)}
+                                onChange={(e) =>
+                                    setData("nama_kategori", e.target.value)
+                                }
+                                className={`w-full px-4 py-3 rounded-xl border transition-all duration-200
+                                ${
+                                    errors.nama_kategori
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                                        : "border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                                }`}
                             />
                             {errors.nama_kategori && (
-                                <p className="mt-2 text-sm text-red-600">{errors.nama_kategori}</p>
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.nama_kategori}
+                                </p>
                             )}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-3 justify-end">
+                        {/* Action Buttons */}
+                        <div className="flex justify-end gap-3 pt-4 border-t">
                             <button
                                 type="button"
                                 onClick={() => history.back()}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-1"
+                                className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition"
                             >
-                                <FaTimes className="text-sm" />
-                                <span>Batal</span>
+                                Batal
                             </button>
+
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center space-x-1 disabled:opacity-75"
                                 disabled={processing}
+                                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#4C0182] to-[#002A8C] text-white font-medium hover:opacity-90 transition disabled:opacity-70"
                             >
-                                <FaSave className="text-sm" />
-                                <span>Perbarui</span>
+                                Perbarui
                             </button>
                         </div>
                     </form>

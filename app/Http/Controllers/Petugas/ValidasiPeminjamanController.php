@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Petugas;
 
+use App\Events\PeminjamanDisetujui;
+use App\Events\PeminjamanDitolak;
 use App\Http\Controllers\Controller;
 use App\Models\Peminjaman;
 use Illuminate\Http\Request;
@@ -18,6 +20,7 @@ class ValidasiPeminjamanController extends Controller
                 'id' => $peminjaman->id,
                 'nama' => $peminjaman->siswa->nama,
                 'kelas' => $peminjaman->siswa->profil->kelas->nama_kelas ?? '-',
+                'cover' => $peminjaman->buku->cover,
                 'jurusan' => $peminjaman->siswa->profil->jurusan->nama_jurusan ?? '-',
                 'judul' => $peminjaman->buku->judul,
                 'penulis' => $peminjaman->buku->penulis,
@@ -63,6 +66,10 @@ class ValidasiPeminjamanController extends Controller
         $peminjaman->update([
             'status' => 'dipinjam'
         ]);
+
+        $peminjaman->load('buku');
+
+        event (new PeminjamanDisetujui($peminjaman));
         return to_route('petugas.validasi-peminjaman')->with('success', 'Peminjaman berhasil disetujui!');
     }
 
@@ -70,6 +77,10 @@ class ValidasiPeminjamanController extends Controller
         $peminjaman->update([
             'status' => 'ditolak'
         ]);
+
+        $peminjaman->load('buku');
+
+        event (new PeminjamanDitolak($peminjaman));
         return to_route('petugas.validasi-peminjaman')->with('success', 'Peminjaman berhasil ditolak!');
     }
 }

@@ -1,8 +1,7 @@
-// resources/js/Pages/Petugas/DataWalikelas/Create.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
-import { FaChalkboardTeacher, FaSave, FaTimes } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
+import { FaChalkboardTeacher, FaSave, FaTimes } from "react-icons/fa";
 
 type Kelas = {
     id: number;
@@ -27,77 +26,113 @@ export default function CreateWalikelas({ kelas }: Props) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
+                <h2 className="text-xl font-semibold text-gray-800">
                     Tambah Walikelas
                 </h2>
             }
         >
             <Head title="Tambah Walikelas" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
-                {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaChalkboardTeacher className="text-purple-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Tambah Walikelas</h1>
-                </div>
+            <div className="max-w-3xl mx-auto mt-8">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
 
-                {/* Form */}
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <form onSubmit={submit}>
-                        <div className="grid grid-cols-1 gap-6">
-                            {/* Nama Walikelas */}
+                    {/* HEADER */}
+                    <div className="bg-gradient-to-r from-[#002A8C] to-[#4C0182] px-6 py-5">
+                        <div className="flex items-center gap-3 text-white">
+                            <FaChalkboardTeacher className="text-xl" />
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Nama Walikelas *
-                                </label>
-                                <input
-                                    type="text"
-                                    placeholder="Contoh: Hermansyah, S.Kom"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                                    value={data.nama_walikelas}
-                                    onChange={(e) => setData("nama_walikelas", e.target.value)}
-                                />
-                                {errors.nama_walikelas && <p className="mt-1 text-sm text-red-600">{errors.nama_walikelas}</p>}
-                            </div>
-
-                            {/* Kelas */}
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Kelas *
-                                </label>
-                                <select
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                                    value={data.kelas_id}
-                                    onChange={(e) => setData("kelas_id", e.target.value)}
-                                >
-                                    <option value="">Pilih Kelas</option>
-                                    {kelas.map((k) => (
-                                        <option key={k.id} value={k.id}>
-                                            {k.nama_kelas}
-                                        </option>
-                                    ))}
-                                </select>
-                                {errors.kelas_id && <p className="mt-1 text-sm text-red-600">{errors.kelas_id}</p>}
+                                <h1 className="text-lg font-semibold">
+                                    Form Tambah Walikelas
+                                </h1>
+                                <p className="text-sm text-white/80 mt-1">
+                                    Isi data walikelas dan tentukan kelas yang akan dibimbing.
+                                </p>
                             </div>
                         </div>
+                    </div>
 
-                        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-end">
+                    {/* BODY */}
+                    <form onSubmit={submit} className="p-8 space-y-6">
+
+                        {/* NAMA WALIKELAS */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Nama Walikelas *
+                            </label>
+                            <input
+                                type="text"
+                                value={data.nama_walikelas}
+                                onChange={(e) =>
+                                    setData("nama_walikelas", e.target.value)
+                                }
+                                placeholder="Contoh: Hermansyah, S.Kom"
+                                className={`w-full px-4 py-3 rounded-xl border transition-all duration-200
+                                ${
+                                    errors.nama_walikelas
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                                        : "border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                                }`}
+                            />
+                            {errors.nama_walikelas && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.nama_walikelas}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* PILIH KELAS */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Kelas *
+                            </label>
+                            <select
+                                value={data.kelas_id}
+                                onChange={(e) =>
+                                    setData("kelas_id", e.target.value)
+                                }
+                                className={`w-full px-4 py-3 rounded-xl border transition-all duration-200
+                                ${
+                                    errors.kelas_id
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                                        : "border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                                }`}
+                            >
+                                <option value="">Pilih Kelas</option>
+                                {kelas.map((k) => (
+                                    <option key={k.id} value={k.id}>
+                                        {k.nama_kelas}
+                                    </option>
+                                ))}
+                            </select>
+
+                            {errors.kelas_id && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.kelas_id}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* BUTTON SECTION */}
+                        <div className="flex justify-end gap-3 pt-4 border-t">
+
                             <button
                                 type="button"
                                 onClick={() => history.back()}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-1"
+                                className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition flex items-center gap-2"
                             >
-                                <FaTimes className="text-sm" />
-                                <span>Batal</span>
+                                <FaTimes />
+                                Batal
                             </button>
+
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg flex items-center space-x-1 disabled:opacity-75"
                                 disabled={processing}
+                                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#002A8C] to-[#4C0182] text-white font-medium hover:opacity-90 transition disabled:opacity-70 flex items-center gap-2"
                             >
-                                <FaSave className="text-sm" />
-                                <span>Simpan</span>
+                                <FaSave />
+                                Simpan
                             </button>
+
                         </div>
                     </form>
                 </div>

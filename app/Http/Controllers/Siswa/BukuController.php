@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Siswa;
 
+use App\Events\PeminjamanDiajukan;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Peminjaman;
@@ -16,8 +17,8 @@ class BukuController extends Controller
     public function index()
     {
         $books = Buku::with('kategori')
-        ->where('status', 'disetujui')
-        ->get();
+            ->where('status', 'disetujui')
+            ->get();
 
         return Inertia::render('Siswa/Buku/Index', [
             'books' => $books
@@ -37,8 +38,8 @@ class BukuController extends Controller
     {
         $siswa = Auth::user();
         $siswa = ProfilSiswa::where('siswa_id', $siswa->id)
-        ->with(['siswa', 'kelas'])
-        ->first();
+            ->with(['siswa', 'kelas'])
+            ->first();
         return Inertia::render('Siswa/Buku/Create', [
             'siswa' => [
                 'id' => $siswa->siswa->id,
@@ -70,7 +71,7 @@ class BukuController extends Controller
             return back()->withErrors(['jumlah' => 'Stok tidak mencukupi']);
         }
 
-        Peminjaman::create([
+        $peminjaman = Peminjaman::create([
             'siswa_id' => Auth::id(),
             'buku_id' => $validated['buku_id'],
             'jumlah' => $validated['jumlah'],
@@ -78,6 +79,9 @@ class BukuController extends Controller
             'tanggal_jatuh_tempo' => $validated['tanggal_pengembalian'],
             'status' => 'menunggu_validasi',
         ]);
+
+        event(new PeminjamanDiajukan($peminjaman));
+
 
         // Mendapatkan point
         $pointsToAdd = 10;
@@ -90,14 +94,16 @@ class BukuController extends Controller
         return to_route('siswa.riwayat-peminjaman')->with('success', 'Peminjaman berhasil diajukan!');
     }
 
-    public function validate(Peminjaman $peminjaman) {
+    public function validate(Peminjaman $peminjaman)
+    {
         $peminjaman->update([
             'status' => 'dipinjam'
         ]);
         return to_route('siswa.buku-saya')->with('success', 'Peminjaman berhasil disetujui!');
     }
 
-      public function reject(Peminjaman $peminjaman) {
+    public function reject(Peminjaman $peminjaman)
+    {
         $peminjaman->update([
             'status' => 'ditolak'
         ]);

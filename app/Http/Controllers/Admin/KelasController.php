@@ -31,7 +31,7 @@ class KelasController extends Controller
 
     public function store(Request $request) {
         $validated = $request->validate([
-            'nama_kelas' => 'required|string|max:255',
+            'nama_kelas' => 'required|string|max:255'
         ]);
 
         Kelas::create($validated);

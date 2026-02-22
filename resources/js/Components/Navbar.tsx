@@ -8,6 +8,7 @@ import NavbarSiswa from "./Navbar/NavbarSiswa";
 import NavbarPetugas from "./Navbar/NavbarPetugas";
 import { FaSignOutAlt, FaUser, FaBook } from "react-icons/fa";
 import NavbarAdmin from "./Navbar/NavbarAdmin";
+import { FaBell } from "react-icons/fa";
 
 type DropdownItem = {
     label?: string;
@@ -71,11 +72,15 @@ export default function Navbar() {
                     {/* === KIRI: Logo + Nama Aplikasi === */}
                     <div className="flex items-center">
                         <Link href="/" className="flex items-center space-x-2">
-                            <div className="bg-blue-600 p-1.5 rounded-md">
-                                <FaBook className="text-white text-xl" />
+                            <div className="p-1.5 rounded-md">
+                                <img
+                                    src="/assets/logo-e-pustaka.png"
+                                    alt="Logo E-Pustaka"
+                                    className="w-16 h-16"
+                                />
                             </div>
                             <span className="font-bold text-gray-800 hidden md:block">
-                                Perpustakaan Digital
+                                E-Pustaka
                             </span>
                         </Link>
                     </div>
@@ -88,47 +93,61 @@ export default function Navbar() {
                     </div>
 
                     {/* === KANAN: Profil Dropdown === */}
-                    <div className="relative" ref={dropdownRef}>
-                        <button
-                            onClick={() => setDropdownOpen(!dropdownOpen)}
-                            className="flex items-center space-x-2 focus:outline-none"
-                            aria-label="User menu"
+
+                    {/* === KANAN: Notifikasi + Profil === */}
+                    <div className="flex items-center gap-6">
+                        {/* Notifikasi */}
+                        <Link
+                            href={route("notifikasi.index")}
+                            className="relative text-gray-600 hover:text-gray-800"
+                            title="Notifikasi"
                         >
-                            <div className="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-medium">
-                                {/* {user.name} // charAt(0).toUpperCase() */}
-                                {user.nama.charAt(0).toUpperCase()}
-                            </div>
-                            <span className="hidden md:block text-sm font-medium text-gray-700">
-                                {user.nama}
-                            </span>
-                        </button>
+                            <FaBell className="text-xl" />
+                        </Link>
 
-                        {/* Dropdown */}
-                        {dropdownOpen && (
-                            <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 z-50 border border-gray-200">
-                                {DROPDOWN_MENU[user.role]?.length > 0 &&
-                                    DROPDOWN_MENU[user.role].map(
-                                        (item, index) => (
-                                            <Link
-                                                key={index}
-                                                href={route(item.route)}
-                                                className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
-                                            >
-                                                {item.icon}
-                                                {item.label}
-                                            </Link>
-                                        ),
-                                    )}
+                        {/* Profil */}
+                        <div className="relative" ref={dropdownRef}>
+                            <button
+                                onClick={() => setDropdownOpen(!dropdownOpen)}
+                                className="flex items-center space-x-2 focus:outline-none"
+                                aria-label="User menu"
+                            >
+                                <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-medium">
+                                    {/* {user.name} // charAt(0).toUpperCase() */}
+                                    {user.nama.charAt(0).toUpperCase()}
+                                </div>
+                               {/* <span className="hidden md:block text-sm font-medium text-gray-700">
+                                    {user.nama}
+                                </span> */}
+                            </button>
 
-                                <button
-                                    onClick={handleLogout}
-                                    className="w-full text-left flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
-                                >
-                                    <FaSignOutAlt className="mr-2 text-gray-500" />
-                                    Logout
-                                </button>
-                            </div>
-                        )}
+                            {/* Dropdown */}
+                            {dropdownOpen && (
+                                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 z-50 border border-gray-200">
+                                    {DROPDOWN_MENU[user.role]?.length > 0 &&
+                                        DROPDOWN_MENU[user.role].map(
+                                            (item, index) => (
+                                                <Link
+                                                    key={index}
+                                                    href={route(item.route)}
+                                                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
+                                                >
+                                                    {item.icon}
+                                                    {item.label}
+                                                </Link>
+                                            ),
+                                        )}
+
+                                    <button
+                                        onClick={handleLogout}
+                                        className="w-full text-left flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
+                                    >
+                                        <FaSignOutAlt className="mr-2 text-gray-500" />
+                                        Logout
+                                    </button>
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     {/* === Hamburger (Mobile) === */}

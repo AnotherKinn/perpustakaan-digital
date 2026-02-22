@@ -1,7 +1,14 @@
-// resources/js/Pages/Petugas/DataKategori/Index.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, usePage } from '@inertiajs/react';
-import { FaTag, FaPlus, FaEdit, FaTrash } from 'react-icons/fa';
+// resources/js/Pages/Admin/DataKategori/Index.tsx
+
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, router, usePage } from "@inertiajs/react";
+import {
+    FaTag,
+    FaPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch,
+} from "react-icons/fa";
 
 type Kategori = {
     id: number;
@@ -22,10 +29,14 @@ type PageProps = {
 };
 
 export default function IndexDataKategori({ categories }: PageProps) {
-    const { flash } = usePage().props;
+    const { flash } = usePage().props as any;
 
     const handleDelete = (id: number) => {
-        if (confirm("Yakin ingin menghapus kategori ini?")) {
+        if (
+            confirm(
+                "Yakin ingin menghapus kategori ini? Tindakan ini tidak dapat dibatalkan."
+            )
+        ) {
             router.delete(route("admin.data-kategori.destroy", id));
         }
     };
@@ -33,85 +44,172 @@ export default function IndexDataKategori({ categories }: PageProps) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Data Kategori
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Manajemen Data Kategori
                 </h2>
-            }>
-            <Head title="Data Kategori" />
+            }
+        >
+            <Head title="Manajemen Data Kategori" />
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Flash Message */}
-                {/* {flash?.success && (
-                    <div className="mb-6 max-w-7xl mx-auto">
-                        <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                            {flash.success}
+
+                {/* HEADER GRADIENT */}
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                    style={{
+                        background: "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center gap-4 text-white">
+                        <FaTag className="text-3xl hidden md:block" />
+                        <div>
+                            <h1 className="text-2xl font-bold">
+                                Manajemen Kategori Buku
+                            </h1>
+                            <p className="text-sm opacity-80">
+                                Kelola kategori untuk pengelompokan dan pencarian buku yang lebih terstruktur.
+                            </p>
                         </div>
                     </div>
-                )} */}
 
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-6 shadow-md flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                        <FaTag className="text-purple-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">Data Kategori Buku</h1>
-                    </div>
                     <button
-                        onClick={() => router.get(route("admin.data-kategori.create"))}
-                        className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition flex items-center space-x-1"
+                        onClick={() =>
+                            router.get(route("admin.data-kategori.create"))
+                        }
+                        className="bg-white text-[#002A8C] px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
                     >
-                        <FaPlus className="text-sm" />
-                        <span>Tambah Kategori</span>
+                        <FaPlus />
+                        Tambah Kategori
                     </button>
                 </div>
 
-                {/* Table */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+                {/* FLASH MESSAGE */}
+                {flash?.success && (
+                    <div className="mb-6 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
+                        {flash.success}
+                    </div>
+                )}
+
+                {/* STATISTICS */}
+                <div className="grid md:grid-cols-1 gap-6 mb-6">
+                    <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-l-4 border-[#002A8C]">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                                    Total Kategori
+                                </p>
+                                <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                                    {categories.total}
+                                </p>
+                            </div>
+                            <FaTag className="text-3xl text-[#002A8C]" />
+                        </div>
+                    </div>
+                </div>
+
+                {/* SEARCH BAR */}
+                <div className="bg-white p-4 rounded-xl shadow mb-6 flex items-center gap-4">
+                    <div className="relative flex-1">
+                        <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                        <input
+                            type="text"
+                            placeholder="Cari nama kategori..."
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#002A8C] focus:border-transparent"
+                        />
+                    </div>
+                </div>
+
+                {/* TABLE */}
+                <div className="bg-white rounded-xl shadow overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        ID
-                                    </th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Nama Kategori
-                                    </th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <thead
+                                style={{
+                                    background:
+                                        "linear-gradient(90deg, #002A8C, #4C0182)",
+                                }}
+                            >
+                                <tr className="text-white text-left text-xs uppercase tracking-wider">
+                                    <th className="px-6 py-3 w-16">No</th>
+                                    <th className="px-6 py-3">Nama Kategori</th>
+                                    <th className="px-6 py-3 text-center w-32">
                                         Aksi
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
+
+                            <tbody className="divide-y divide-gray-200">
                                 {categories.data.length === 0 ? (
                                     <tr>
-                                        <td colSpan={3} className="px-6 py-12 text-center text-gray-500">
-                                            <FaTag className="mx-auto text-4xl mb-3 text-gray-300" />
-                                            <p>Belum ada kategori buku</p>
+                                        <td
+                                            colSpan={3}
+                                            className="px-6 py-16 text-center text-gray-500"
+                                        >
+                                            <FaTag className="mx-auto text-5xl mb-4 text-gray-300" />
+                                            <p className="mb-4">
+                                                Belum ada data kategori.
+                                            </p>
+                                            <button
+                                                onClick={() =>
+                                                    router.get(
+                                                        route(
+                                                            "admin.data-kategori.create"
+                                                        )
+                                                    )
+                                                }
+                                                className="bg-[#002A8C] text-white px-4 py-2 rounded-lg hover:bg-[#001f6b] transition"
+                                            >
+                                                Tambah Kategori Pertama
+                                            </button>
                                         </td>
                                     </tr>
                                 ) : (
-                                    categories.data.map((kategori) => (
-                                        <tr key={kategori.id} className="hover:bg-gray-50 transition">
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {kategori.id}
+                                    categories.data.map((kategori, index) => (
+                                        <tr
+                                            key={kategori.id}
+                                            className="hover:bg-gray-50 transition"
+                                        >
+                                            <td className="px-6 py-4 text-sm text-gray-700">
+                                                {(categories.current_page - 1) * categories.per_page + index + 1}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
-                                                    {kategori.nama_kategori}
-                                                </span>
+
+                                            <td className="px-6 py-4">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="h-9 w-9 rounded-full bg-[#002A8C]/10 text-[#002A8C] flex items-center justify-center font-semibold">
+                                                        {kategori.nama_kategori
+                                                            .charAt(0)
+                                                            .toUpperCase()}
+                                                    </div>
+                                                    <span className="font-medium text-gray-800">
+                                                        {kategori.nama_kategori}
+                                                    </span>
+                                                </div>
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                <div className="flex space-x-3">
+
+                                            <td className="px-6 py-4 text-center">
+                                                <div className="flex justify-center gap-3">
                                                     <button
-                                                        onClick={() => router.get(route("admin.data-kategori.edit", kategori.id))}
-                                                        className="text-blue-600 hover:text-blue-900"
+                                                        onClick={() =>
+                                                            router.get(
+                                                                route(
+                                                                    "admin.data-kategori.edit",
+                                                                    kategori.id
+                                                                )
+                                                            )
+                                                        }
+                                                        className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 transition"
                                                         title="Edit"
                                                     >
                                                         <FaEdit />
                                                     </button>
+
                                                     <button
-                                                        onClick={() => handleDelete(kategori.id)}
-                                                        className="text-red-600 hover:text-red-900"
+                                                        onClick={() =>
+                                                            handleDelete(
+                                                                kategori.id
+                                                            )
+                                                        }
+                                                        className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition"
                                                         title="Hapus"
                                                     >
                                                         <FaTrash />
@@ -138,8 +236,8 @@ export default function IndexDataKategori({ categories }: PageProps) {
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                     className={`px-4 py-2 border text-sm font-medium ${
                                         link.active
-                                            ? 'bg-purple-600 text-white border-purple-600'
-                                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 disabled:opacity-50'
+                                            ? "bg-[#002A8C] text-white border-[#002A8C]"
+                                            : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50 disabled:opacity-50"
                                     }`}
                                 />
                             ))}
@@ -147,8 +245,8 @@ export default function IndexDataKategori({ categories }: PageProps) {
                     </div>
                 )}
 
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Kelola kategori buku untuk memudahkan pengelompokan dan pencarian.
+                <div className="mt-8 text-center text-sm text-gray-400">
+                    Sistem Manajemen Perpustakaan Digital • Role Admin
                 </div>
             </div>
         </AuthenticatedLayout>

@@ -1,69 +1,98 @@
 <?php
 
-// app/Http/Controllers/Siswa/DashboardController.php
 namespace App\Http\Controllers\Siswa;
 
 use App\Http\Controllers\Controller;
 use App\Models\Peminjaman;
 use App\Models\ProfilSiswa;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // Data user
         $user = Auth::user();
+
+        // =========================
+        // PROFIL + TOTAL POINT
+        // =========================
         $profil = ProfilSiswa::with('kelas')
             ->where('siswa_id', $user->id)
             ->first();
 
-        // Aktivitas peminjaman aktif & selesai
+        $totalPoint = $profil?->point ?? 0;
+
+        // =========================
+        // PINJAMAN AKTIF
+        // =========================
         $activeLoans = Peminjaman::with('buku')
             ->where('siswa_id', $user->id)
-            ->whereIn('status', ['dipinjam', 'dikembalikan'])
+            ->where('status', 'dipinjam')
+            ->orderBy('tanggal_jatuh_tempo', 'asc')
             ->get()
             ->map(function ($peminjaman) {
+
+                $isLate = $peminjaman->tanggal_jatuh_tempo < now();
+
                 return [
                     'id' => $peminjaman->id,
-                    'judul' => $peminjaman->buku->judul ?? '-',
-                    'status' => $peminjaman->status === 'dipinjam' ? 'Sedang Dipinjam' : 'Selesai (Pengembalian tepat waktu)',
-                    'points' => '+5 Point',
+                    'judul' => $peminjaman->buku->judul,
+                    'status' => $isLate
+                        ? 'Terlambat'
+                        : 'Sedang Dipinjam',
+                    'points' => '+10 Point',
                     'dueDate' => $peminjaman->tanggal_jatuh_tempo,
-                    'icon' => $peminjaman->status === 'dipinjam'
-                        ? 'FaBook'
-                        : 'FaCheckCircle',
                 ];
             });
 
-        // Peringkat mingguan (top 3 peminjam minggu ini)
-        $weeklyRanking = Peminjaman::selectRaw('siswa_id, COUNT(*) as books, SUM(5) as points')
-            ->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])
+        // =========================
+        // TOTAL DIPINJAM (UNTUK CARD)
+        // =========================
+        $totalBorrowed = Peminjaman::where('siswa_id', $user->id)
+            ->count();
+
+        // =========================
+        // WEEKLY RANKING (OPTIMAL)
+        // =========================
+        $weeklyRanking = Peminjaman::with('siswa')
+            ->selectRaw('siswa_id, COUNT(*) as books')
+            ->whereBetween('created_at', [
+                now()->startOfWeek(),
+                now()->endOfWeek()
+            ])
             ->groupBy('siswa_id')
             ->orderByDesc('books')
             ->limit(3)
             ->get()
             ->map(function ($item) {
-                $siswa = \App\Models\User::find($item->siswa_id);
                 return [
-                    'name' => $siswa?->nama ?? 'Anonim',
+                    'name' => $item->siswa?->nama ?? 'Anonim',
                     'books' => $item->books,
-                    'points' => $item->points,
+                    'points' => $item->books * 5,
                 ];
             });
 
-        // Aktivitas sanksi (opsional - bisa dikosongkan dulu)
-        $otherActivities = [];
+        // =========================
+        // STATUS CARD
+        // =========================
+        $hasLate = $activeLoans->contains(fn($loan) => $loan['status'] === 'Terlambat');
 
         return Inertia::render('Siswa/Dashboard', [
             'user' => [
                 'nama' => $user->nama,
                 'role' => 'Siswa',
             ],
+            'stats' => [
+                'totalBorrowed' => $totalBorrowed,
+                'totalPoint' => $totalPoint,
+                'hasLate' => $hasLate,
+            ],
             'activeLoan' => $activeLoans,
             'weeklyRanking' => $weeklyRanking,
-            'otherActivities' => $otherActivities,
+            'otherActivities' => [],
         ]);
     }
 }

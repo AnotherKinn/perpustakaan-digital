@@ -1,20 +1,24 @@
-// resources/js/Pages/Petugas/RiwayatPeminjaman.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router } from '@inertiajs/react';
-import { FaHistory, FaBook, FaUser, FaCalendarAlt, FaClock, FaCheckCircle, FaExclamationCircle, FaFileExport, FaSearch } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, router } from "@inertiajs/react";
+import {
+    FaHistory,
+    FaSearch,
+    FaFileExport,
+    FaCheckCircle,
+    FaClock,
+    FaExclamationCircle,
+} from "react-icons/fa";
 
-type RiwayatPeminjaman = {
+interface Riwayat {
     id: number;
     nama: string;
-    nisn: string;
     kelas: string;
     judul: string;
     penulis: string;
     tanggal_pinjam: string;
     tanggal_jatuh_tempo: string;
-    tanggal_kembali: string;
+    tanggal_kembali: string | null;
     status: string;
-    jumlah: number;
 }
 
 type Paginated<T> = {
@@ -23,219 +27,198 @@ type Paginated<T> = {
     last_page: number;
     per_page: number;
     total: number;
-    links: Array<{ url: string | null; label: string; active: boolean }>;
-    url: string | null;
-    label: string;
-    active: boolean;
-}
+};
 
-interface Pageprops {
-    riwayatPeminjaman: Paginated<RiwayatPeminjaman>;
-}
+type Props = {
+    riwayatPeminjaman: Paginated<Riwayat>;
+};
 
-export default function RiwayatPeminjamanPetugas({ riwayatPeminjaman }: Pageprops) {
+export default function RiwayatIndex({ riwayatPeminjaman }: Props) {
     const formatDate = (date: string | null) => {
-        if (!date || date === "-") return "-";
-
-        const d = new Date(date);
-        return d.toLocaleDateString('id-ID', {
-            'day': '2-digit',
-            'month': 'long',
-            'year': 'numeric'
-        })
-    }
-    console.log(riwayatPeminjaman)
-    // Dummy data riwayat peminjaman
-    const borrowHistory = [
-        {
-            id: 1,
-            student: { name: "Aji Pamungkas", nisn: "0861231765", class: "11 PPLG 2" },
-            book: { title: "Clean Code", author: "Robert C. Martin" },
-            borrowedAt: "2025-12-20",
-            dueDate: "2025-12-27",
-            returnedAt: null,
-            status: "Sedang Dipinjam",
-            overdueDays: 0,
-        },
-        {
-            id: 2,
-            student: { name: "Mulyono", nisn: "0861231766", class: "11 PPLG 1" },
-            book: { title: "Laskar Pelangi", author: "Andrea Hirata" },
-            borrowedAt: "2025-12-10",
-            dueDate: "2025-12-17",
-            returnedAt: "2025-12-16",
-            status: "Dikembalikan Tepat Waktu",
-            overdueDays: 0,
-        },
-        {
-            id: 3,
-            student: { name: "Rina Sari", nisn: "0861231768", class: "11 RPL 3" },
-            book: { title: "Atomic Habits", author: "James Clear" },
-            borrowedAt: "2025-11-25",
-            dueDate: "2025-12-02",
-            returnedAt: "2025-12-05",
-            status: "Terlambat 3 Hari",
-            overdueDays: 3,
-        },
-        {
-            id: 4,
-            student: { name: "Dedi Prasetyo", nisn: "0861231769", class: "11 TKJ 1" },
-            book: { title: "Robin Hood", author: "Howard Pyle" },
-            borrowedAt: "2025-12-01",
-            dueDate: "2025-12-08",
-            returnedAt: null,
-            status: "Terlambat 19 Hari",
-            overdueDays: 19,
-        },
-        {
-            id: 5,
-            student: { name: "Bahili", nisn: "0861231767", class: "11 PPLG 2" },
-            book: { title: "Thinking, Fast and Slow", author: "Daniel Kahneman" },
-            borrowedAt: "2025-11-10",
-            dueDate: "2025-11-17",
-            returnedAt: "2025-11-15",
-            status: "Dikembalikan Tepat Waktu",
-            overdueDays: 0,
-        },
-    ];
-
-    const getStatusConfig = (status: string) => {
-        if (status === "terlambat") {
-            return {
-                badgeClass: 'bg-red-100 text-red-800',
-                icon: <FaExclamationCircle className="text-red-500" />,
-            };
-        } else if (status === "dipinjam") {
-            return {
-                badgeClass: 'bg-yellow-100 text-yellow-800',
-                icon: <FaClock className="text-yellow-500" />,
-            };
-        } else {
-            return {
-                badgeClass: 'bg-green-100 text-green-800',
-                icon: <FaCheckCircle className="text-green-500" />,
-            };
-        }
+        if (!date) return "-";
+        return new Date(date).toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+        });
     };
 
-    // Fungsi export (kosong, bisa kamu isi nanti)
     const handleExport = () => {
-        alert("Fitur export akan diintegrasikan nanti.");
-        router.get(route('admin.riwayat.export'));
-        // Contoh: window.location.href = route('petugas.riwayat.export');
+        window.location.href = route("admin.riwayat.export");
+    };
+
+    const getStatusBadge = (status: string) => {
+        if (status === "terlambat") {
+            return "bg-red-100 text-red-700";
+        }
+        if (status === "dipinjam") {
+            return "bg-yellow-100 text-yellow-700";
+        }
+        return "bg-green-100 text-green-700";
     };
 
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Riwayat Peminjaman
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Manajemen Riwayat Peminjaman
                 </h2>
-            }>
+            }
+        >
             <Head title="Riwayat Peminjaman" />
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-6 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="flex items-center space-x-3">
-                        <FaHistory className="text-purple-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">Riwayat Peminjaman Buku</h1>
+
+                {/* 🔷 HERO HEADER */}
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                    style={{
+                        background:
+                            "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center gap-4 text-white">
+                        <FaHistory className="text-3xl hidden md:block" />
+                        <div>
+                            <h1 className="text-2xl font-bold">
+                                Riwayat Peminjaman
+                            </h1>
+                            <p className="text-sm opacity-80">
+                                Monitoring seluruh aktivitas peminjaman siswa
+                            </p>
+                        </div>
                     </div>
 
-                    {/* Export Button */}
                     <button
                         onClick={handleExport}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition flex items-center space-x-1"
+                        className="bg-white text-[#002A8C] px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
                     >
-                        <FaFileExport className="text-sm" />
-                        <span>Export Data</span>
+                        <FaFileExport />
+                        Export Data
                     </button>
                 </div>
 
-                {/* Search & Filter */}
-                <div className="mb-6 flex flex-col sm:flex-row gap-4 max-w-7xl mx-auto">
-                    <div className="relative flex-1">
-                        <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                        <input
-                            type="text"
-                            placeholder="Cari siswa, judul buku, atau NISN..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                        />
+                {/* 📊 STATISTICS */}
+                <div className="grid md:grid-cols-3 gap-6 mb-6">
+                    <div className="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase">
+                            Total Transaksi
+                        </p>
+                        <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                            {riwayatPeminjaman.total}
+                        </p>
                     </div>
 
-                    {/* Filter Status (opsional) */}
-                    <div className="flex space-x-2">
-                        <button className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50">
-                            Semua
-                        </button>
-                        <button className="px-3 py-2 bg-purple-100 border border-purple-300 rounded-lg text-sm font-medium text-purple-800">
+                    <div className="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase">
                             Sedang Dipinjam
-                        </button>
-                        <button className="px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm hover:bg-gray-200">
-                            Selesai
-                        </button>
+                        </p>
+                        <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                            {riwayatPeminjaman.data.filter(r => r.status === "dipinjam").length}
+                        </p>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#002A8C]">
+                        <p className="text-sm font-bold text-[#4C0182] uppercase">
+                            Terlambat
+                        </p>
+                        <p className="text-3xl font-bold text-red-600 mt-1">
+                            {riwayatPeminjaman.data.filter(r => r.status === "terlambat").length}
+                        </p>
                     </div>
                 </div>
 
-                {/* Riwayat List */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden max-w-7xl mx-auto">
+                {/* 🔍 SEARCH */}
+                <div className="bg-white p-4 rounded-2xl shadow-md mb-6">
+                    <div className="relative">
+                        <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                        <input
+                            type="text"
+                            placeholder="Cari siswa, buku, atau status..."
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#002A8C] focus:border-transparent"
+                        />
+                    </div>
+                </div>
+
+                {/* 📋 TABLE */}
+                <div className="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Siswa</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Buku</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pinjam</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jatuh Tempo</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dikembalikan</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <thead
+                                style={{
+                                    background:
+                                        "linear-gradient(90deg, #002A8C, #4C0182)",
+                                }}
+                            >
+                                <tr className="text-white text-xs uppercase tracking-wider">
+                                    <th className="px-6 py-3">No</th>
+                                    <th className="px-6 py-3">Siswa</th>
+                                    <th className="px-6 py-3">Buku</th>
+                                    <th className="px-6 py-3">Pinjam</th>
+                                    <th className="px-6 py-3">Jatuh Tempo</th>
+                                    <th className="px-6 py-3">Dikembalikan</th>
+                                    <th className="px-6 py-3">Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
-                                {riwayatPeminjaman.data.map((riwayat, index) => {
-                                    const config = getStatusConfig(riwayat.status);
-                                    return (
-                                        <tr key={riwayat.id} className="hover:bg-gray-50 transition">
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {index + 1}
-                                            </td>
-                                            <td className="px-6 py-4">
-                                                <p className="font-medium text-gray-900">{riwayat.nama}</p>
-                                                <p className="text-xs text-gray-500">{riwayat.kelas}</p>
-                                            </td>
-                                            <td className="px-6 py-4">
-                                                <p className="font-medium text-gray-900">{riwayat.judul}</p>
-                                                <p className="text-xs text-gray-500">oleh {riwayat.penulis}</p>
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {formatDate(riwayat.tanggal_pinjam)}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {formatDate(riwayat.tanggal_jatuh_tempo)}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {formatDate(riwayat.tanggal_jatuh_tempo)}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <div className="flex items-center space-x-1">
-                                                    {config.icon}
-                                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${config.badgeClass}`}>
-                                                        {riwayat.status}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+
+                            <tbody className="divide-y divide-gray-200">
+                                {riwayatPeminjaman.data.map((r, index) => (
+                                    <tr key={r.id} className="hover:bg-gray-50 transition">
+                                        <td className="px-6 py-4 text-sm">
+                                            {(riwayatPeminjaman.current_page - 1) *
+                                                riwayatPeminjaman.per_page +
+                                                index +
+                                                1}
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            <div className="font-medium text-gray-800">
+                                                {r.nama}
+                                            </div>
+                                            <div className="text-xs text-gray-500">
+                                                {r.kelas}
+                                            </div>
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            <div className="font-medium text-gray-800">
+                                                {r.judul}
+                                            </div>
+                                            <div className="text-xs text-gray-500">
+                                                oleh {r.penulis}
+                                            </div>
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            {formatDate(r.tanggal_pinjam)}
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            {formatDate(r.tanggal_jatuh_tempo)}
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            {formatDate(r.tanggal_kembali)}
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            <span
+                                                className={`px-2 py-1 rounded-full text-xs font-semibold ${getStatusBadge(
+                                                    r.status,
+                                                )}`}
+                                            >
+                                                {r.status}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))}
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                {/* Footer Note */}
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Riwayat mencakup semua aktivitas peminjaman dari seluruh siswa.
+                <div className="mt-8 text-center text-sm text-gray-400">
+                    Sistem Manajemen Perpustakaan Digital • Role Admin
                 </div>
             </div>
         </AuthenticatedLayout>

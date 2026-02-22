@@ -12,11 +12,16 @@ class KategoriController extends Controller
 {
     public function index(): Response
     {
-        $categories = Kategori::select('id', 'nama_kategori')->paginate(10);
+        $categories = Kategori::withCount('buku')
+            ->orderBy('nama_kategori')
+            ->paginate(10);
+
         return Inertia::render('Petugas/DataKategori/Index', [
             'categories' => $categories,
         ]);
     }
+
+
 
     public function create(): Response
     {
@@ -54,7 +59,14 @@ class KategoriController extends Controller
 
     public function destroy(Kategori $kategori)
     {
+        if ($kategori->buku()->count() > 0) {
+            return to_route('petugas.data-kategori')
+                ->with('error', 'Kategori tidak dapat dihapus karena masih memiliki buku.');
+        }
+
         $kategori->delete();
-        return to_route('petugas.data-kategori')->with('success', 'Kategori berhasil dihapus.');
+
+        return to_route('petugas.data-kategori')
+            ->with('success', 'Kategori berhasil dihapus.');
     }
 }

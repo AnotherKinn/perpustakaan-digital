@@ -1,26 +1,22 @@
-// resources/js/Pages/Petugas/DataJurusan/Edit.tsx
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
-import { FaGraduationCap, FaSave, FaTimes } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
 
 type DataPetugas = {
     id: number;
     nama: string;
     username: string;
-    password: string;
-}
+};
 
 type Props = {
     petugas: DataPetugas;
 };
 
-export default function EditJurusan({ petugas }: Props) {
+export default function EditPetugas({ petugas }: Props) {
     const { data, setData, put, processing, errors } = useForm({
-        // nama_jurusan: jurusan.nama_jurusan,
         nama: petugas.nama,
         username: petugas.username,
-        password: petugas.password
+        password: "",
     });
 
     const submit = (e: FormEvent) => {
@@ -31,82 +27,99 @@ export default function EditJurusan({ petugas }: Props) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Edit Data Petugas
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Edit Petugas
                 </h2>
             }
         >
-            <Head title="Edit Data Petugas" />
+            <Head title="Edit Petugas" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
-                {/* Header */}
-                <div className="mb-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-6 shadow-md flex items-center space-x-3">
-                    <FaGraduationCap className="text-orange-600 text-2xl" />
-                    <h1 className="text-2xl font-bold text-gray-800">Edit Data Petugas</h1>
-                </div>
+            <div className="max-w-3xl mx-auto mt-8">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
 
-                {/* Form */}
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <form onSubmit={submit}>
-                        <div className="grid grid-cols-1 gap-6">
-                            {/* Nama Jurusan */}
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Nama Petugas *
-                                </label>
-                                <input
-                                    type="text"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                                    value={data.nama}
-                                    onChange={(e) => setData("nama", e.target.value)}
-                                />
-                                {/* {errors.nama && <p className="mt-1 text-sm text-red-600">{errors.nama}</p>} */}
-                            </div>
+                    {/* HEADER */}
+                    <div className="bg-gradient-to-r from-[#4C0182] to-[#002A8C] px-6 py-5">
+                        <h1 className="text-white text-lg font-semibold">
+                            Form Edit Petugas
+                        </h1>
+                        <p className="text-white/80 text-sm mt-1">
+                            Perbarui data petugas dengan benar.
+                        </p>
+                    </div>
 
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    NIP *
-                                </label>
-                                <input
-                                    type="text"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                                    value={data.username}
-                                    onChange={(e) => setData("username", e.target.value)}
-                                />
-                                {errors.username && <p className="mt-1 text-sm text-red-600">{errors.username}</p>}
-                            </div>
+                    <form onSubmit={submit} className="p-8 space-y-6">
 
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Password Petugas (Kosongkan Jika Tidak Diubah)
-                                </label>
-                                <input
-                                    type="password"
-                                    placeholder='*********'
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                                    value={data.password}
-                                    onChange={(e) => setData("password", e.target.value)}
-                                />
-                                {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
-                            </div>
+                        {/* NAMA */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Nama Petugas *
+                            </label>
+                            <input
+                                type="text"
+                                value={data.nama}
+                                onChange={(e) => setData("nama", e.target.value)}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                            />
+                            {errors.nama && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.nama}
+                                </p>
+                            )}
                         </div>
 
-                        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-end">
+                        {/* USERNAME */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Username / NIP *
+                            </label>
+                            <input
+                                type="text"
+                                value={data.username}
+                                onChange={(e) => setData("username", e.target.value)}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                            />
+                            {errors.username && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.username}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* PASSWORD */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Password (Kosongkan jika tidak diubah)
+                            </label>
+                            <input
+                                type="password"
+                                value={data.password}
+                                onChange={(e) => setData("password", e.target.value)}
+                                placeholder="********"
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#002A8C]/30 focus:border-[#002A8C]"
+                            />
+                            {errors.password && (
+                                <p className="text-sm text-red-600 mt-2">
+                                    {errors.password}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* BUTTON */}
+                        <div className="flex justify-end gap-3 pt-4 border-t">
                             <button
                                 type="button"
                                 onClick={() => history.back()}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-1"
+                                className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition"
                             >
-                                <FaTimes className="text-sm" />
-                                <span>Batal</span>
+                                Batal
                             </button>
+
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center space-x-1 disabled:opacity-75"
                                 disabled={processing}
+                                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#4C0182] to-[#002A8C] text-white font-medium hover:opacity-90 transition disabled:opacity-70"
                             >
-                                <FaSave className="text-sm" />
-                                <span>Perbarui</span>
+                                Perbarui
                             </button>
                         </div>
                     </form>

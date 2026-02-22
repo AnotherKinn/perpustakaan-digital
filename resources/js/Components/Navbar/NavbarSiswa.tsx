@@ -13,6 +13,9 @@ export default function NavbarSiswa() {
             <NavLink href={route("siswa.daftar-buku")} active={route().current("siswa.daftar-buku")}>
                 Katalog Buku
             </NavLink>
+             <NavLink href={route("siswa.e-book")} active={route().current("siswa.e-book")}>
+                Katalog E-Book
+            </NavLink>
             <NavLink href={route("siswa.riwayat-peminjaman")} active={route().current("siswa.riwayat-peminjaman")}>
                 Riwayat Peminjaman
             </NavLink>

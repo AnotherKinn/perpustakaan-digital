@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Constants;
+
+final class NotificationType
+{
+    public const PEMINJAMAN_DIAJUKAN = 'PEMINJAMAN_DIAJUKAN'; // Petugas
+    public const PEMINJAMAN_DIPROSES = 'PEMINJAMAN_DIPROSES'; // Siswa
+    public const PEMINJAMAN_DISETUJUI = 'PEMINJAMAN_DISETUJUI'; // Siswa
+    public const PEMINJAMAN_DITOLAK = 'PEMINJAMAN_DITOLAK'; // Siswa
+    public const PEMINJAMAN_DIVALIDASI = 'PEMINJAMAN_DIVALIDASI'; // Siswa
+    public const PENGEMBALIAN_TERLAMBAT = 'PENGEMBALIAN_TERLAMBAT'; // Siswa
+    public const PENGEMBALIAN_DIKONFIRMASI = 'PENGEMBALIAN_DIKONFIRMASI'; // Siswa
+    public const BATAS_WAKTU_PENGAMBILAN_REWARD = 'BATAS_WAKTU_PENGAMBILAN_REWARD'; // Siswa
+    public const PELANGGARAN_KETERLAMBATAN = 'PELANGGARAN_KETERLAMBATAN'; // Siswa
+    public const RANKING_TERBAIK = 'RANKING_TERBAIK'; // Siswa
+    public const PENGAJUAN_BUKU = 'PENGAJUAN_BUKU'; // Admin
+    public const PENGAJUAN_BUKU_DITERIMA = 'PENGAJUAN_BUKU_DITERIMA'; // Petugas
+    public const PENGAJUAN_BUKU_DITOLAK = 'PENGAJUAN_BUKU_DITOLAK'; // Petugas
+}
+

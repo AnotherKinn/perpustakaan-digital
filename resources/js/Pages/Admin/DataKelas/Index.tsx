@@ -1,7 +1,15 @@
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, usePage } from '@inertiajs/react';
-import { useEffect } from 'react';
-import { FaChalkboard, FaPlus, FaEdit, FaTrash, FaSearch, FaUserGraduate, FaUser } from 'react-icons/fa';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Head, router, usePage } from "@inertiajs/react";
+import { useEffect } from "react";
+import {
+    FaChalkboard,
+    FaPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch,
+    FaUserGraduate,
+    FaUser,
+} from "react-icons/fa";
 
 type Walikelas = {
     id: number;
@@ -29,16 +37,18 @@ type PageProps = {
 };
 
 export default function IndexDataKelas({ kelas }: PageProps) {
-
-    console.log(kelas);
-    const { flash } = usePage().props;
+    const { flash } = usePage().props as any;
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [kelas.current_page]);
 
     const handleDelete = (id: number) => {
-        if (confirm("Yakin ingin menghapus kelas ini? Pastikan tidak ada siswa atau walikelas yang terkait.")) {
+        if (
+            confirm(
+                "Yakin ingin menghapus kelas ini? Pastikan tidak ada siswa atau walikelas yang terkait."
+            )
+        ) {
             router.delete(route("admin.data-kelas.destroy", id));
         }
     };
@@ -46,109 +56,182 @@ export default function IndexDataKelas({ kelas }: PageProps) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Data Kelas
+                <h2 className="text-xl font-semibold text-gray-800">
+                    Manajemen Data Kelas
                 </h2>
             }
         >
-            <Head title="Data Kelas" />
+            <Head title="Manajemen Data Kelas" />
 
             <div className="py-6 px-4 sm:px-6 lg:px-8">
-                {/* Flash Message */}
-                {/* {flash?.success && (
-                    <div className="mb-6 max-w-7xl mx-auto">
-                        <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                            {flash.success}
+
+                {/* HEADER GRADIENT */}
+                <div
+                    className="mb-6 rounded-2xl p-6 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                    style={{
+                        background: "linear-gradient(90deg, #002A8C, #4C0182)",
+                    }}
+                >
+                    <div className="flex items-center gap-4 text-white">
+                        <FaChalkboard className="text-3xl hidden md:block" />
+                        <div>
+                            <h1 className="text-2xl font-bold">
+                                Manajemen Struktur Kelas
+                            </h1>
+                            <p className="text-sm opacity-80">
+                                Kelola kelas, wali kelas, dan jumlah siswa secara terpusat.
+                            </p>
                         </div>
                     </div>
-                )} */}
 
-                {/* Header Section */}
-                <div className="mb-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="flex items-center space-x-3">
-                        <FaChalkboard className="text-green-600 text-2xl" />
-                        <h1 className="text-2xl font-bold text-gray-800">Data Kelas</h1>
-                    </div>
                     <button
-                        onClick={() => router.get(route("admin.data-kelas.create"))}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition flex items-center space-x-1"
+                        onClick={() =>
+                            router.get(route("admin.data-kelas.create"))
+                        }
+                        className="bg-white text-[#002A8C] px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
                     >
-                        <FaPlus className="text-sm" />
-                        <span>Tambah Kelas</span>
+                        <FaPlus />
+                        Tambah Kelas
                     </button>
                 </div>
 
-                {/* Search Bar */}
-                <div className="mb-6 max-w-7xl mx-auto">
-                    <div className="relative">
-                        <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                {/* FLASH MESSAGE */}
+                {flash?.success && (
+                    <div className="mb-6 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
+                        {flash.success}
+                    </div>
+                )}
+
+                {/* STATISTICS */}
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                    <StatCard
+                        title="Total Kelas"
+                        value={kelas.total}
+                    />
+                    <StatCard
+                        title="Kelas Tanpa Wali"
+                        value={
+                            kelas.data.filter(
+                                (k) => !k.walikelas
+                            ).length
+                        }
+                    />
+                </div>
+
+                {/* SEARCH */}
+                <div className="bg-white p-4 rounded-xl shadow mb-6 flex items-center gap-4">
+                    <div className="relative flex-1">
+                        <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
                             type="text"
                             placeholder="Cari nama kelas..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#002A8C] focus:border-transparent"
                         />
                     </div>
                 </div>
 
-                {/* Table */}
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden max-w-7xl mx-auto">
+                {/* TABLE */}
+                <div className="bg-white rounded-xl shadow overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Kelas</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Wali Kelas</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah Siswa</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                            <thead
+                                style={{
+                                    background:
+                                        "linear-gradient(90deg, #002A8C, #4C0182)",
+                                }}
+                            >
+                                <tr className="text-white text-xs uppercase tracking-wider">
+                                    <th className="px-6 py-3">No</th>
+                                    <th className="px-6 py-3">Nama Kelas</th>
+                                    <th className="px-6 py-3">Wali Kelas</th>
+                                    <th className="px-6 py-3">Jumlah Siswa</th>
+                                    <th className="px-6 py-3 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
+
+                            <tbody className="divide-y divide-gray-200">
                                 {kelas.data.length === 0 ? (
                                     <tr>
-                                        <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
-                                            <FaChalkboard className="mx-auto text-4xl mb-3 text-gray-300" />
-                                            <p>Belum ada data kelas.</p>
+                                        <td
+                                            colSpan={5}
+                                            className="px-6 py-16 text-center text-gray-500"
+                                        >
+                                            <FaChalkboard className="mx-auto text-5xl mb-4 text-gray-300" />
+                                            <p className="mb-4">
+                                                Belum ada data kelas.
+                                            </p>
+                                            <button
+                                                onClick={() =>
+                                                    router.get(
+                                                        route(
+                                                            "admin.data-kelas.create"
+                                                        )
+                                                    )
+                                                }
+                                                className="bg-[#002A8C] text-white px-4 py-2 rounded-lg hover:bg-[#001f6b] transition"
+                                            >
+                                                Tambah Kelas Pertama
+                                            </button>
                                         </td>
                                     </tr>
                                 ) : (
                                     kelas.data.map((k, index) => (
-                                        <tr key={k.id} className="hover:bg-gray-50 transition">
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {(kelas.current_page - 1) * kelas.per_page + index + 1}
+                                        <tr
+                                            key={k.id}
+                                            className="hover:bg-gray-50"
+                                        >
+                                            <td className="px-6 py-4 text-sm text-gray-700">
+                                                {(kelas.current_page - 1) *
+                                                    kelas.per_page +
+                                                    index +
+                                                    1}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+
+                                            <td className="px-6 py-4 font-medium text-gray-800">
                                                 {k.nama_kelas}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                                            <td className="px-6 py-4">
                                                 {k.walikelas ? (
-                                                    <div className="flex items-center">
-                                                        <FaUser className="text-gray-500 mr-1" />
-                                                        <span>{k.walikelas.nama_walikelas}</span>
+                                                    <div className="flex items-center gap-2 text-gray-700">
+                                                        <FaUser className="text-gray-400" />
+                                                        {k.walikelas.nama_walikelas}
                                                     </div>
                                                 ) : (
-                                                    <span className="text-gray-500">-</span>
+                                                    <span className="text-red-600 font-semibold">
+                                                        Belum Ditentukan
+                                                    </span>
                                                 )}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+
+                                            <td className="px-6 py-4">
+                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#002A8C]/10 text-[#002A8C]">
                                                     <FaUserGraduate className="mr-1" />
                                                     {k.jumlah_siswa} Siswa
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                <div className="flex space-x-3">
+
+                                            <td className="px-6 py-4 text-center">
+                                                <div className="flex justify-center gap-3">
                                                     <button
-                                                        onClick={() => router.get(route("admin.data-kelas.edit", k.id))}
-                                                        className="text-blue-600 hover:text-blue-900"
-                                                        title="Edit"
+                                                        onClick={() =>
+                                                            router.get(
+                                                                route(
+                                                                    "admin.data-kelas.edit",
+                                                                    k.id
+                                                                )
+                                                            )
+                                                        }
+                                                        className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600"
                                                     >
                                                         <FaEdit />
                                                     </button>
+
                                                     <button
-                                                        onClick={() => handleDelete(k.id)}
-                                                        className="text-red-600 hover:text-red-900"
-                                                        title="Hapus"
+                                                        onClick={() =>
+                                                            handleDelete(k.id)
+                                                        }
+                                                        className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"
                                                     >
                                                         <FaTrash />
                                                     </button>
@@ -162,31 +245,23 @@ export default function IndexDataKelas({ kelas }: PageProps) {
                     </div>
                 </div>
 
-                {/* Pagination */}
-                {kelas.last_page > 1 && (
-                    <div className="mt-6 max-w-7xl mx-auto flex justify-center">
-                        <nav className="inline-flex rounded-md shadow">
-                            {kelas.links.map((link, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => link.url && router.get(link.url)}
-                                    disabled={!link.url}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`px-4 py-2 border text-sm font-medium ${
-                                        link.active
-                                            ? 'bg-green-600 text-white border-green-600'
-                                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 disabled:opacity-50'
-                                    }`}
-                                />
-                            ))}
-                        </nav>
-                    </div>
-                )}
-
-                <div className="mt-8 text-center text-sm text-gray-500">
-                    Kelola data kelas untuk memastikan struktur akademik tetap terorganisir.
+                <div className="mt-8 text-center text-sm text-gray-400">
+                    Sistem Manajemen Perpustakaan Digital • Role Admin
                 </div>
             </div>
         </AuthenticatedLayout>
+    );
+}
+
+function StatCard({ title, value }: { title: string; value: number }) {
+    return (
+        <div className="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#002A8C]">
+            <p className="text-sm font-bold text-[#4C0182] uppercase tracking-wide">
+                {title}
+            </p>
+            <p className="text-3xl font-bold text-[#4C0182] mt-1">
+                {value}
+            </p>
+        </div>
     );
 }
